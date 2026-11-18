@@ -1,0 +1,426 @@
+{
+  "name": "default",
+  "version": "0.1.0",
+  "description": "Default profile: audience levels, lenses per level, risk modifier, gates per profile, confirmation rules. Adopters override any key in a house profile that sets \"extends\": \"default\" (objects merge deep, arrays are replaced, house_signals are appended). See profiles/example-house.json.",
+  "levels": {
+    "N1": {
+      "name": {
+        "en": "Departmental",
+        "pt-BR": "Departamental"
+      },
+      "audience": {
+        "max_people": 10,
+        "roles": "1-2",
+        "reachability": "known by name, reachable this week"
+      },
+      "journey": {
+        "en": "job statement + 3-6 steps",
+        "pt-BR": "job statement + 3 a 6 etapas"
+      },
+      "criteria": {
+        "min": 5,
+        "max": 10
+      },
+      "confirmer": "key user, or the conductor who interviewed them when the user is unavailable",
+      "spec_walkthrough": {
+        "run": false
+      },
+      "lenses": [
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "lenses_with_risk": [
+        "L2",
+        "L8"
+      ],
+      "simulation": {
+        "personas": "one per real person, anchored in what they said",
+        "persona_range": [
+          1,
+          5
+        ],
+        "perturbations_per_persona": 2,
+        "models": 1,
+        "role": "pre-flight and regression, not evidence that it works"
+      },
+      "real_human": {
+        "kind": "census",
+        "description": {
+          "en": "15-30 min with each user; script comes from the findings",
+          "pt-BR": "15 a 30 min com cada usuário; o roteiro vem dos achados"
+        },
+        "per_group": "all"
+      },
+      "sustain": {
+        "cadence": "quarterly",
+        "plus_triggers": true
+      },
+      "estimated_cost": {
+        "tokens_millions": [
+          0.3,
+          0.6
+        ],
+        "minutes": [
+          15,
+          30
+        ]
+      }
+    },
+    "N2": {
+      "name": {
+        "en": "Internal, multi-area",
+        "pt-BR": "Interno multiárea"
+      },
+      "audience": {
+        "max_people": 200,
+        "roles": "several",
+        "reachability": "reachable with effort"
+      },
+      "journey": {
+        "en": "full map with pains and outcomes",
+        "pt-BR": "mapa completo com dores e outcomes"
+      },
+      "criteria": {
+        "min": 10,
+        "max": 20
+      },
+      "confirmer": "conductor/facilitator + the client-side owner",
+      "spec_walkthrough": {
+        "run": true,
+        "personas": 2,
+        "mode": "failure-hunter"
+      },
+      "lenses": [
+        "L1",
+        "L2",
+        "L4",
+        "L5",
+        "L6",
+        "L7"
+      ],
+      "lenses_with_risk": [
+        "L8"
+      ],
+      "simulation": {
+        "personas": "drawn in code from a declared trait distribution",
+        "persona_range": [
+          2,
+          4
+        ],
+        "perturbations_per_persona": 3,
+        "models": 1,
+        "role": "triage and regression before human rounds"
+      },
+      "real_human": {
+        "kind": "rounds",
+        "description": {
+          "en": "3-4 people per role, before the release",
+          "pt-BR": "3 a 4 pessoas por papel, antes da release"
+        },
+        "per_group": [
+          3,
+          4
+        ]
+      },
+      "sustain": {
+        "cadence": "monthly",
+        "plus_triggers": true
+      },
+      "estimated_cost": {
+        "tokens_millions": [
+          1,
+          2
+        ],
+        "minutes": [
+          40,
+          70
+        ]
+      }
+    },
+    "N3": {
+      "name": {
+        "en": "Scaled",
+        "pt-BR": "Escalado"
+      },
+      "audience": {
+        "max_people": null,
+        "roles": "many, B2B multi-customer or B2C",
+        "reachability": "anonymous or expensive to recruit"
+      },
+      "journey": {
+        "en": "map per segment",
+        "pt-BR": "mapa por segmento"
+      },
+      "criteria": {
+        "min": 15,
+        "max": 30,
+        "per": "flow"
+      },
+      "confirmer": "product manager or UX researcher",
+      "spec_walkthrough": {
+        "run": true,
+        "personas": [
+          4,
+          6
+        ],
+        "perturbations": 3,
+        "mode": "failure-hunter"
+      },
+      "lenses": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8"
+      ],
+      "lenses_with_risk": [],
+      "lens_overrides": {
+        "L1": {
+          "models": 2
+        }
+      },
+      "simulation": {
+        "personas": "6-10 stratified by trait, drawn in code",
+        "persona_range": [
+          6,
+          10
+        ],
+        "perturbations_per_persona": 3,
+        "models": 2,
+        "role": "pilot of the human script, triage of variants, regression detector"
+      },
+      "real_human": {
+        "kind": "rounds + A/B",
+        "description": {
+          "en": "5 per segment per round, plus A/B",
+          "pt-BR": "5 por segmento por rodada, mais A/B"
+        },
+        "per_group": 5
+      },
+      "sustain": {
+        "cadence": "per release",
+        "plus_triggers": true,
+        "plus_metrics": true
+      },
+      "estimated_cost": {
+        "tokens_millions": [
+          3,
+          6
+        ],
+        "minutes": [
+          90,
+          180
+        ]
+      }
+    }
+  },
+  "cost_note": "Orders of magnitude; the first eval round measures the real cost and replaces these figures. Simulation is the most expensive item (about half of the total at N2/N3).",
+  "risk_modifier": {
+    "triggers": [
+      "money",
+      "tax_fiscal",
+      "external_system_write",
+      "irreversible_action"
+    ],
+    "effects": {
+      "lenses_required": [
+        "L2"
+      ],
+      "lenses_added_when": [
+        {
+          "lens": "L8",
+          "when": "screen shows a reconciliation or check number"
+        }
+      ],
+      "p0_blocks_at_any_level": true,
+      "p0_blocks_only_when_gate_active": true
+    },
+    "rationale": "Avoids the paradox of light rigor for a two-person screen that writes to an external system."
+  },
+  "severity": {
+    "p0_criteria": {
+      "a": "the main task of the job cannot be completed, reproduced",
+      "b": "the screen induces a business error involving money, tax/fiscal data or an irreversible action (shows an incomplete total as complete, writes without the approval step)",
+      "c": "loses work or destroys data without confirmation or undo",
+      "d": "a state that lies: endless loading with no exit, invented progress on an operation that informs a decision, success shown on a failure",
+      "e": "WCAG level A blocker for someone who exists in the audience",
+      "f": "a blocking rule of the house profile"
+    },
+    "judge": "blind to origin: severity is given by an agent other than the one that found the defect",
+    "scale": {
+      "P1": "task completes with high friction, error risk or hidden cost",
+      "P2": "minor friction, inconsistency, avoidable cognitive load",
+      "P3": "polish"
+    }
+  },
+  "confidence": {
+    "C1": "synthetic singleton",
+    "C2": "reproduced in 2+ lenses, personas, rounds or models",
+    "C3": "measured or deterministic",
+    "C4": "confirmed by a real user"
+  },
+  "evidence_rule": {
+    "p0_p1_without_reproducible_evidence": {
+      "min_confidence": "C2",
+      "or": "C3 deterministic",
+      "else_downgrade_to": "P2"
+    },
+    "p0_requires_named_criterion": true,
+    "p0_synthetic_singleton_downgrade_to": "P1"
+  },
+  "destinations": {
+    "P0": "new UXA written by the criteria-writer; the loop reopens once, no recursion",
+    "P1-P3": "KANBAN card with Given/When/Then and verification",
+    "confirmed_C2_plus": "regression cell (persona x perturbation x task) that re-runs as acceptance test",
+    "rule_or_concept_question": "human, never a card"
+  },
+  "simulation_defaults": {
+    "max_steps": 25,
+    "hurry_max_steps": 12,
+    "loop_counts_as": "blocker, never as timing data",
+    "perturbations": [
+      "hurry",
+      "interruption",
+      "double-click",
+      "typo",
+      "distrust",
+      "low-familiarity",
+      "short-memory"
+    ],
+    "stop_when": "the curve of unique, de-duplicated problems flattens; to get more, change stratum or model, never raise n inside the same stratum",
+    "read_only": true,
+    "evidence_outside_repo": true
+  },
+  "confirmation": {
+    "deadline_business_days": 2,
+    "n1_conductor_may_confirm_with_citation": true,
+    "citation_required": "the quote or data point (fala:, dado:, log:) that backs the confirmation",
+    "never_confirmed_by": [
+      "the agent that wrote the criterion",
+      "the implementer"
+    ],
+    "without_confirmation": {
+      "status": "hypothesis",
+      "blocks": false,
+      "max_failure_severity": "P2",
+      "journey_label": "not confirmed",
+      "after_deadline": "escalate to the owner of the request"
+    }
+  },
+  "sustain": {
+    "triggers": {
+      "calendar": {
+        "N1": "quarterly",
+        "N2": "monthly",
+        "N3": "per release"
+      },
+      "complaint": "persona anchored on the complainant + the complaint's task + the screen's lenses",
+      "metric_regressed": "simulation on the affected flow + L4",
+      "large_change": "full pipeline of the level (new route, more than N screens in the diff, design-system swap)"
+    },
+    "calendar_runs": "regression cells + L1 and L5 on the most used screens",
+    "large_change_screens_threshold": 5,
+    "every_real_complaint_the_skill_missed_becomes_an_eval_case": true
+  },
+  "gates": {
+    "mode": "informative",
+    "activation": {
+      "recall_min": 0.85,
+      "precision_min": 0.8,
+      "repetitions": 3,
+      "note": "Blocking only starts once the skill's own eval reaches these targets in 3 repetitions. Until then everything is informative."
+    },
+    "profiles": {
+      "poc": {
+        "mode": "informative",
+        "activation": {
+          "never_blocks": true
+        },
+        "levels": {
+          "N1": {
+            "blocks": false,
+            "runs": [
+              "stage-0",
+              "L5",
+              "L6"
+            ]
+          },
+          "N2": {
+            "blocks": false
+          },
+          "N3": {
+            "blocks": false
+          }
+        }
+      },
+      "product": {
+        "mode": "informative",
+        "activation": {
+          "recall_min": 0.85,
+          "precision_min": 0.8,
+          "repetitions": 3
+        },
+        "levels": {
+          "N1": {
+            "p0_blocks_when": "confidence >= C3 or criterion confirmed"
+          },
+          "N2": {
+            "p0_blocks_when": "always"
+          },
+          "N3": {
+            "p0_blocks_when": "always",
+            "p1_main_flow": "needs owner acceptance"
+          }
+        }
+      },
+      "core-fiscal": {
+        "mode": "informative",
+        "activation": {
+          "recall_min": 0.85,
+          "precision_min": 0.8,
+          "repetitions": 3,
+          "exception": {
+            "min_confidence": "C3",
+            "applies_to_p0_criteria": [
+              "b",
+              "d"
+            ],
+            "effect": "blocks immediately, even while the rest is informative"
+          }
+        },
+        "levels": {
+          "N1": {
+            "p0_blocks_when": "always",
+            "lenses_required": [
+              "L2",
+              "L8"
+            ],
+            "human_census_before_release": true
+          },
+          "N2": {
+            "p0_blocks_when": "always",
+            "lenses_required": [
+              "L2",
+              "L8"
+            ],
+            "human_census_before_release": true,
+            "plus": "N2 requirements"
+          },
+          "N3": {
+            "p0_blocks_when": "always",
+            "lenses_required": [
+              "L2",
+              "L8"
+            ],
+            "human_census_before_release": true,
+            "plus": "N3 requirements"
+          }
+        }
+      }
+    }
+  }
+}

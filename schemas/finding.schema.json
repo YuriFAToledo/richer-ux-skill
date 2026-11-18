@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/richer-ux-skill/schemas/finding.schema.json",
+  "title": "Lens output block",
+  "description": "The final JSON block every lens (L1..L8) and the persona simulator (SIM) returns. The consolidator and the eval read it. A reply is markdown followed by exactly one such block. Machine keys and enum values are always English, whatever --lang is.",
+  "type": "object",
+  "required": [
+    "lens",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "lens": {
+      "description": "Who produced the block: a lens id, or SIM for the persona simulator.",
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "SIM"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    }
+  },
+  "$defs": {
+    "signalId": {
+      "description": "A signal id from catalog/signals.json (UX-EST-1, UX-NH-3 ...) or a house signal from a profile (HOUSE-1).",
+      "type": "string",
+      "pattern": "^(UX-[A-Z0-9]+-[0-9]+|HOUSE-[0-9]+)$"
+    },
+    "severity": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "confidence": {
+      "description": "C1 synthetic singleton, C2 reproduced in 2+ lenses/personas/runs/models, C3 measured or deterministic, C4 confirmed by a real user.",
+      "enum": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "signal",
+        "severity",
+        "confidence",
+        "location",
+        "evidence",
+        "criterion",
+        "synthetic"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "signal": {
+          "$ref": "#/$defs/signalId"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "location": {
+          "description": "file:line, or screen/element for findings from the running app.",
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "description": "Literal evidence required by the lens (text shown, measured value, trace step, code excerpt). Never a paraphrase.",
+          "type": "string",
+          "minLength": 1
+        },
+        "criterion": {
+          "description": "Short Given/When/Then (Dado/Quando/Então) that would make the defect testable.",
+          "type": "string",
+          "minLength": 1
+        },
+        "synthetic": {
+          "description": "true when the finding comes from simulated users, so it must carry the label 'synthetic · confirm with real user'.",
+          "type": "boolean"
+        },
+        "converges_with": {
+          "description": "Other signal ids the generalist lens (L1) saw on the same location; the consolidator turns this into higher confidence instead of a second card.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signalId"
+          },
+          "uniqueItems": true
+        },
+        "p0_criterion": {
+          "description": "Only for P0: which objective P0 criterion (a)-(f) applies. Optional here; the consolidator downgrades a P0 that cannot name one.",
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        },
+        "trace": {
+          "description": "Simulation only: path (outside the repo) of the step trace holding the evidence.",
+          "type": "string"
+        },
+        "cell": {
+          "description": "Simulation only: persona x perturbation x task cell, e.g. P-1/hurry/T3.",
+          "type": "string"
+        },
+        "mode": {
+          "description": "Simulation only: which run mode produced it.",
+          "enum": [
+            "normal",
+            "failure-hunter"
+          ]
+        }
+      }
+    },
+    "consolidatedFinding": {
+      "description": "One entry of findings.json written by the consolidator after dedup, blind severity judgement and the evidence rule.",
+      "type": "object",
+      "required": [
+        "key",
+        "signal",
+        "severity",
+        "confidence",
+        "location",
+        "evidence",
+        "criterion",
+        "synthetic",
+        "found_by",
+        "destination"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "Stable dedup key: signal|normalized location. Used by sustain to compute drift.",
+          "type": "string"
+        },
+        "signal": {
+          "$ref": "#/$defs/signalId"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "location": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "criterion": {
+          "type": "string"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "found_by": {
+          "description": "Lenses and simulation cells that reported this defect (count of independent sources = len).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "p0_criterion": {
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        },
+        "downgraded_from": {
+          "$ref": "#/$defs/severity"
+        },
+        "downgrade_reason": {
+          "type": "string"
+        },
+        "destination": {
+          "description": "new-criterion: P0 becomes a new UXA and the loop reopens once. kanban: P1-P3 card. regression-cell: confirmed (C2+) finding also becomes a persona x perturbation x task cell. human-question: business-rule or concept question, never a card.",
+          "enum": [
+            "new-criterion",
+            "kanban",
+            "regression-cell",
+            "human-question"
+          ]
+        },
+        "also_destinations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "new-criterion",
+              "kanban",
+              "regression-cell",
+              "human-question"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "cell": {
+          "type": "string"
+        },
+        "uxa": {
+          "description": "Criterion id that covers it, when there is one.",
+          "type": "string",
+          "pattern": "^UXA-[0-9]+$"
+        }
+      }
+    },
+    "consolidatedOutput": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "findings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/consolidatedFinding"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lens": {
+            "const": "SIM"
+          }
+        },
+        "required": [
+          "lens"
+        ]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "items": {
+              "required": [
+                "trace",
+                "cell"
+              ],
+              "properties": {
+                "synthetic": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/richer-ux-skill/schemas/report-frontmatter.schema.json",
+  "title": "REPORT.md frontmatter",
+  "description": "Frontmatter of docs/ux-review/{run_id}/REPORT.md, written by ux-consolidator. Parse the frontmatter into an object and validate it against this schema. Keys are always English.",
+  "type": "object",
+  "required": [
+    "type", "run_id", "generated_at", "target", "level", "risk_modifier", "profile", "lang",
+    "gate_mode", "journey_confirmed", "counts", "lenses_run", "simulation", "collect", "reopen_requested"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "ux-review-report" },
+    "run_id": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}(-[a-z0-9-]+)?$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "target": { "description": "Screen, route group or diff that was reviewed (project-relative, never a machine path).", "type": "string" },
+    "level": { "enum": ["N1", "N2", "N3"] },
+    "risk_modifier": { "description": "True when the screen touches money, tax/fiscal data, writes to an external system, or does something irreversible.", "type": "boolean" },
+    "profile": { "enum": ["poc", "product", "core-fiscal"] },
+    "house_profile": { "description": "Name of the house profile layered over the default, if any.", "type": "string" },
+    "lang": { "enum": ["pt-BR", "en"] },
+    "gate_mode": {
+      "description": "informative: nothing blocks. blocking: P0 blocks per the profile. Starts informative until the eval reaches the activation targets.",
+      "enum": ["informative", "blocking"]
+    },
+    "journey_confirmed": {
+      "description": "confirmed, partial, or not_confirmed (unconfirmed criteria are hypotheses and a failing one is at most P2).",
+      "enum": ["confirmed", "partial", "not_confirmed", "no_journey"]
+    },
+    "counts": {
+      "type": "object",
+      "required": ["p0", "p1", "p2", "p3"],
+      "additionalProperties": false,
+      "properties": {
+        "p0": { "type": "integer", "minimum": 0 },
+        "p1": { "type": "integer", "minimum": 0 },
+        "p2": { "type": "integer", "minimum": 0 },
+        "p3": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "lenses_run": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"] }
+    },
+    "simulation": {
+      "type": "object",
+      "required": ["ran"],
+      "additionalProperties": false,
+      "properties": {
+        "ran": { "type": "boolean" },
+        "reason_not_run": { "type": "string" },
+        "personas": { "type": "integer", "minimum": 0 },
+        "cells": { "type": "integer", "minimum": 0 },
+        "models": { "type": "array", "items": { "type": "string" } },
+        "seed": { "type": ["integer", "string"] },
+        "label": { "const": "synthetic · confirm with real user" }
+      },
+      "allOf": [
+        { "if": { "properties": { "ran": { "const": true } }, "required": ["ran"] }, "then": { "required": ["personas", "cells", "label"] } },
+        { "if": { "properties": { "ran": { "const": false } }, "required": ["ran"] }, "then": { "required": ["reason_not_run"] } }
+      ]
+    },
+    "collect": {
+      "type": "object",
+      "required": ["playwright", "not_collected"],
+      "additionalProperties": false,
+      "properties": {
+        "playwright": { "type": "boolean" },
+        "axe": { "type": "boolean" },
+        "not_collected": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "reopen_requested": {
+      "description": "True when at least one P0 produced a new UXA and the host loop should reopen once. The skill never recurses.",
+      "type": "boolean"
+    },
+    "rerun_of": { "description": "run_id this run re-checks (the single reopen, or a sustain drift run).", "type": "string" },
+    "drift": {
+      "description": "Only for sustain runs: counts against the previous run.",
+      "type": "object",
+      "required": ["new", "resolved", "persistent"],
+      "additionalProperties": false,
+      "properties": {
+        "new": { "type": "integer", "minimum": 0 },
+        "resolved": { "type": "integer", "minimum": 0 },
+        "persistent": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "human_census_script": {
+      "description": "Relative path of the real-user conversation script derived from the findings (N1 census, N2/N3 rounds).",
+      "type": "string"
+    }
+  }
+}

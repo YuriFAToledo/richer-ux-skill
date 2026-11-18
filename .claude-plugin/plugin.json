@@ -1,0 +1,20 @@
+{
+  "name": "richer-ux-skill",
+  "version": "0.1.0",
+  "description": "UX and user-journey review for Claude Code: understand the audience, turn work into testable UX acceptance criteria, review the real app through independent lenses and synthetic users, and keep it healthy over time.",
+  "author": {
+    "name": "Kavex"
+  },
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "ux",
+    "usability",
+    "user-journey",
+    "heuristics",
+    "accessibility",
+    "wcag",
+    "synthetic-users",
+    "review",
+    "agents"
+  ]
+}

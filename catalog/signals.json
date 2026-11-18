@@ -1,0 +1,2433 @@
+[
+  {
+    "id": "UX-PESQ-1",
+    "lens": "journey",
+    "severity": "P1",
+    "title": {
+      "en": "Screen spec has no persona or goal, or the 'goal' is really a task",
+      "pt-BR": "Especificação de tela sem persona e objetivo, ou com 'objetivo' que na verdade é tarefa"
+    },
+    "check": {
+      "en": "Read the spec or brief: is there a named role, a goal stated as a desired end state (not a verb on a screen such as 'view table X'), and a source for both?",
+      "pt-BR": "Leia a especificação ou o brief: há um papel nomeado, um objetivo escrito como estado desejado (e não um verbo sobre a tela, como 'ver a tabela X') e a origem dos dois?"
+    },
+    "fix": {
+      "en": "Rewrite the goal as the state the person wants to reach, and cite where it came from (a quote, an observation, real data).",
+      "pt-BR": "Reescrever o objetivo como o estado que a pessoa quer alcançar e citar a origem (fala, observação, dado real)."
+    },
+    "evidence": {
+      "en": "Literal sentence from the spec that names the 'goal', plus the missing or task-shaped part.",
+      "pt-BR": "Frase literal da especificação que nomeia o 'objetivo', mais a parte ausente ou escrita como tarefa."
+    },
+    "sources": [
+      "cooper-about-face#personas-and-goals",
+      "govuk-service-manual#user-needs",
+      "jtbd-ulwick#job-statement"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-PESQ-2",
+    "lens": "journey",
+    "severity": "P1",
+    "title": {
+      "en": "Claim about users stated as fact without evidence",
+      "pt-BR": "Afirmação sobre os usuários tratada como fato, sem evidência"
+    },
+    "check": {
+      "en": "List every claim about volume, frequency, preference or skill in the spec. For each, is there a quote, a measurement or an observation behind it?",
+      "pt-BR": "Liste cada afirmação sobre volume, frequência, preferência ou familiaridade na especificação. Para cada uma, existe fala, medição ou observação por trás?"
+    },
+    "fix": {
+      "en": "Mark it as an assumption and route it to whoever can confirm it, or bring the data.",
+      "pt-BR": "Marcar como suposição e encaminhar a quem pode confirmar, ou trazer o dado."
+    },
+    "evidence": {
+      "en": "The claim, quoted, and the absence of a source next to it.",
+      "pt-BR": "A afirmação, entre aspas, e a ausência de fonte ao lado dela."
+    },
+    "sources": [
+      "hall-just-enough-research#research-as-risk-reduction",
+      "govuk-service-manual#user-research"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-PESQ-3",
+    "lens": "journey",
+    "severity": "P2",
+    "title": {
+      "en": "One screen serves two roles with opposite goals",
+      "pt-BR": "Mesma tela serve a dois papéis com objetivos opostos"
+    },
+    "check": {
+      "en": "Identify the roles that open the screen and their goals. If the goals pull the layout in opposite directions (e.g. one approves, the other audits) and nothing separates the views, flag it.",
+      "pt-BR": "Identifique os papéis que abrem a tela e seus objetivos. Se os objetivos puxam o layout em direções opostas (ex.: um aprova, outro audita) e nada separa as visões, registre."
+    },
+    "fix": {
+      "en": "One view per goal, or a role switch that changes the question the screen answers.",
+      "pt-BR": "Uma visão por objetivo, ou uma troca de papel que muda a pergunta que a tela responde."
+    },
+    "evidence": {
+      "en": "The two roles, their goals and the single shared layout.",
+      "pt-BR": "Os dois papéis, seus objetivos e o único layout compartilhado."
+    },
+    "sources": [
+      "cooper-about-face#personas-and-goals",
+      "nng-heuristics#8"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-PESQ-4",
+    "lens": "journey",
+    "severity": "P2",
+    "title": {
+      "en": "Desired outcome has no verifiable acceptance criterion",
+      "pt-BR": "Resultado desejado sem critério de aceite verificável"
+    },
+    "check": {
+      "en": "For each outcome of the job (what the person wants to get faster, safer or cheaper), is there a Given/When/Then with something observable (a count, a time, a visible state)?",
+      "pt-BR": "Para cada resultado do trabalho (o que a pessoa quer fazer mais rápido, seguro ou barato), existe um Dado/Quando/Então com algo observável (contagem, tempo, estado visível)?"
+    },
+    "fix": {
+      "en": "Write one criterion per outcome with a metric that can be read off the screen or the trace.",
+      "pt-BR": "Escrever um critério por resultado, com métrica que se lê na tela ou no rastro."
+    },
+    "evidence": {
+      "en": "The outcome, and the criteria list showing no entry that covers it.",
+      "pt-BR": "O resultado e a lista de critérios sem nenhuma entrada que o cubra."
+    },
+    "sources": [
+      "jtbd-ulwick#outcomes",
+      "govuk-service-manual#user-needs"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-JORN-1",
+    "lens": "journey",
+    "severity": "P1",
+    "title": {
+      "en": "Screen solves a step that is not the most painful one",
+      "pt-BR": "A tela resolve uma etapa que não é a de maior dor"
+    },
+    "check": {
+      "en": "Compare the scope with the journey or job map: is the step being built the one with the lowest mood and the most frequent pain, or is there a written reason for choosing another?",
+      "pt-BR": "Compare o escopo com o mapa da jornada ou do trabalho: a etapa construída é a de pior sensação e dor mais frequente, ou há motivo escrito para outra escolha?"
+    },
+    "fix": {
+      "en": "Reorder the scope around the critical step, or record why it is deferred.",
+      "pt-BR": "Reordenar o escopo pela etapa crítica, ou registrar por que ela foi adiada."
+    },
+    "evidence": {
+      "en": "The map row with the highest pain next to the step the screen actually covers.",
+      "pt-BR": "A linha do mapa com maior dor ao lado da etapa que a tela de fato cobre."
+    },
+    "sources": [
+      "nng-journey-mapping",
+      "jtbd-ulwick#job-map"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-HIER-4",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "Spacing and sizes outside the design-system scale",
+      "pt-BR": "Espaçamento e tamanhos fora da escala do design system"
+    },
+    "check": {
+      "en": "Search the changed code or screen for one-off values (arbitrary pixel sizes) where a scale token exists.",
+      "pt-BR": "Procure no código ou na tela alterados valores avulsos (tamanhos arbitrários em pixel) onde existe token de escala."
+    },
+    "fix": {
+      "en": "Use the scale tokens.",
+      "pt-BR": "Usar os tokens da escala."
+    },
+    "evidence": {
+      "en": "The literal value (e.g. an arbitrary pixel size) and the nearest scale token.",
+      "pt-BR": "O valor literal (ex.: um tamanho arbitrário em pixel) e o token de escala mais próximo."
+    },
+    "sources": [
+      "refactoring-ui#layout-spacing",
+      "nng-heuristics#4"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-1",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: the person cannot tell what state the system is in",
+      "pt-BR": "Geral: a pessoa não sabe em que estado o sistema está"
+    },
+    "check": {
+      "en": "General pass for visibility of system status: after each action and during each wait, can the person tell what state the system is in? If the defect fits a specialist signal (UX-EST-*, UX-LEI-3, UX-NORM-2), report that ID; the match then raises confidence.",
+      "pt-BR": "Passada geral de visibilidade do estado: depois de cada ação e durante cada espera, a pessoa sabe em que estado o sistema está? Se o defeito cabe num sinal especialista (UX-EST-*, UX-LEI-3, UX-NORM-2), registre esse ID; a coincidência aumenta a confiança."
+    },
+    "fix": {
+      "en": "Make the state visible near where the action happened.",
+      "pt-BR": "Tornar o estado visível perto de onde a ação ocorreu."
+    },
+    "evidence": {
+      "en": "Screen, element, heuristic, and the three severity factors (how often, how hard to overcome, how persistent).",
+      "pt-BR": "Tela, elemento, heurística e os três fatores de severidade (frequência, dificuldade de superar, persistência)."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-2",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: the interface does not speak the user's language",
+      "pt-BR": "Geral: a interface não fala a língua da pessoa"
+    },
+    "check": {
+      "en": "Read the screen as someone from the work itself would: do the terms, the sequence of steps and the images come from their daily vocabulary, or from how the system is built inside? Specific cases belong to UX-COPY-*, UX-IA-1 and UX-IA-3; report those IDs when they fit.",
+      "pt-BR": "Leia a tela como alguém do próprio ofício leria: os termos, a sequência dos passos e as imagens vêm do vocabulário do dia a dia dela, ou da forma como o sistema é construído por dentro? Casos específicos pertencem aos UX-COPY-*, UX-IA-1 e UX-IA-3; registre esses IDs quando couberem."
+    },
+    "fix": {
+      "en": "Use the person's terms and natural order.",
+      "pt-BR": "Usar os termos e a ordem natural da pessoa."
+    },
+    "evidence": {
+      "en": "Screen, element, the offending term, heuristic and the three severity factors.",
+      "pt-BR": "Tela, elemento, o termo problemático, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#2",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-3",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: no way out of, or back from, a wrong step",
+      "pt-BR": "Geral: não há como sair ou desfazer um passo errado"
+    },
+    "check": {
+      "en": "General pass for user control and freedom: can the person leave, cancel, undo or go back from any point? Specific cases: UX-FLUXO-1, UX-FLUXO-2, UX-FLUXO-6, UX-NORM-8.",
+      "pt-BR": "Passada geral de controle e liberdade: a pessoa consegue sair, cancelar, desfazer ou voltar de qualquer ponto? Casos específicos: UX-FLUXO-1, UX-FLUXO-2, UX-FLUXO-6, UX-NORM-8."
+    },
+    "fix": {
+      "en": "Provide a visible exit from each state.",
+      "pt-BR": "Oferecer uma saída visível de cada estado."
+    },
+    "evidence": {
+      "en": "Screen, the state with no exit, heuristic and the three severity factors.",
+      "pt-BR": "Tela, o estado sem saída, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#3",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-4",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: inconsistent with itself or with platform conventions",
+      "pt-BR": "Geral: inconsistente consigo mesma ou com as convenções da plataforma"
+    },
+    "check": {
+      "en": "General pass for consistency and standards: does the same thing look and behave the same everywhere, and does it follow the conventions of the platform? Specific cases: UX-COPY-3, UX-HIER-4, UX-LEI-5.",
+      "pt-BR": "Passada geral de consistência e padrões: a mesma coisa tem a mesma aparência e comportamento em todo lugar, e segue as convenções da plataforma? Casos específicos: UX-COPY-3, UX-HIER-4, UX-LEI-5."
+    },
+    "fix": {
+      "en": "Align the deviant element with the rest or with the convention.",
+      "pt-BR": "Alinhar o elemento divergente ao restante ou à convenção."
+    },
+    "evidence": {
+      "en": "The two places that differ, heuristic and the three severity factors.",
+      "pt-BR": "Os dois lugares que diferem, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#4",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-5",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: the design invites an error that could have been prevented",
+      "pt-BR": "Geral: o desenho convida a um erro que poderia ter sido evitado"
+    },
+    "check": {
+      "en": "General pass for error prevention: where could a slip or a wrong choice happen, and does the design stop it before it occurs? Specific cases: UX-FLUXO-3, UX-NORM-4, UX-NORM-7.",
+      "pt-BR": "Passada geral de prevenção de erro: onde um deslize ou escolha errada pode acontecer, e o desenho o impede antes que ocorra? Casos específicos: UX-FLUXO-3, UX-NORM-4, UX-NORM-7."
+    },
+    "fix": {
+      "en": "Constrain, default or confirm before the error can happen.",
+      "pt-BR": "Restringir, definir padrão ou confirmar antes que o erro possa acontecer."
+    },
+    "evidence": {
+      "en": "The error-prone point, heuristic and the three severity factors.",
+      "pt-BR": "O ponto propenso a erro, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#5",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-6",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: the person must remember what the screen could show",
+      "pt-BR": "Geral: a pessoa precisa lembrar o que a tela poderia mostrar"
+    },
+    "check": {
+      "en": "Follow one task end to end and list what the person has to keep in their head between steps (a value read here and typed there, a choice that is not shown when it is needed). Each item is a memory cost the screen could pay instead. Specific cases: UX-FORM-1, UX-LEI-7.",
+      "pt-BR": "Siga uma tarefa de ponta a ponta e liste o que a pessoa precisa guardar de cabeça entre os passos (um valor lido aqui e digitado ali, uma escolha que não aparece quando é necessária). Cada item é um custo de memória que a tela poderia assumir. Casos específicos: UX-FORM-1, UX-LEI-7."
+    },
+    "fix": {
+      "en": "Show the options and context where they are needed.",
+      "pt-BR": "Mostrar as opções e o contexto onde são necessários."
+    },
+    "evidence": {
+      "en": "What the person must remember, where it was shown, heuristic and the three severity factors.",
+      "pt-BR": "O que a pessoa precisa lembrar, onde foi mostrado, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#6",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-7",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "Frequent task has no accelerator for experienced users",
+      "pt-BR": "Tarefa frequente sem acelerador para quem tem experiência"
+    },
+    "check": {
+      "en": "For the task done most often, is there a faster path for experts (shortcuts, bulk actions, saved views, defaults) beyond the path for newcomers? (UX-NORM-4 covers shortcuts that ignore disabled state.)",
+      "pt-BR": "Na tarefa mais frequente, existe um caminho mais rápido para quem domina (atalhos, ações em lote, visões salvas, padrões) além do caminho do iniciante? (O UX-NORM-4 cobre atalhos que ignoram o estado desabilitado.)"
+    },
+    "fix": {
+      "en": "Add an accelerator for the frequent task without removing the basic path.",
+      "pt-BR": "Incluir um acelerador para a tarefa frequente sem remover o caminho básico."
+    },
+    "evidence": {
+      "en": "The task, its frequency (estimated or measured) and the number of steps with no shortcut.",
+      "pt-BR": "A tarefa, sua frequência (estimada ou medida) e o número de passos sem atalho."
+    },
+    "sources": [
+      "nng-heuristics#7",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-8",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: the screen carries information that does not help the task",
+      "pt-BR": "Geral: a tela carrega informação que não ajuda a tarefa"
+    },
+    "check": {
+      "en": "General pass for aesthetic and minimalist design: is every element on the screen useful to the task, or does extra content compete with what matters? Specific cases: UX-HIER-1..3, UX-LEI-1, UX-LEI-6.",
+      "pt-BR": "Passada geral de design estético e minimalista: cada elemento da tela serve à tarefa, ou conteúdo extra compete com o que importa? Casos específicos: UX-HIER-1..3, UX-LEI-1, UX-LEI-6."
+    },
+    "fix": {
+      "en": "Remove or demote what does not serve the task.",
+      "pt-BR": "Remover ou rebaixar o que não serve à tarefa."
+    },
+    "evidence": {
+      "en": "The extra element, its competition with the primary content, heuristic and the three severity factors.",
+      "pt-BR": "O elemento extra, a competição com o conteúdo principal, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#8",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-9",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "General: errors are not helpful for recovering",
+      "pt-BR": "Geral: os erros não ajudam a se recuperar"
+    },
+    "check": {
+      "en": "Trigger or find an error message and ask: does it say what went wrong and what to do now? Messages that only report a code, blame the person or stop without a next step fail. Specific cases: UX-EST-3, UX-FORM-4, UX-EST-10.",
+      "pt-BR": "Provoque ou localize uma mensagem de erro e pergunte: ela diz o que deu errado e o que fazer agora? Falha a mensagem que só traz um código, culpa a pessoa ou termina sem próximo passo. Casos específicos: UX-EST-3, UX-FORM-4, UX-EST-10."
+    },
+    "fix": {
+      "en": "Name the problem plainly and offer the fix.",
+      "pt-BR": "Nomear o problema com clareza e oferecer a correção."
+    },
+    "evidence": {
+      "en": "The message literal, heuristic and the three severity factors.",
+      "pt-BR": "A mensagem literal, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#9",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NH-10",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "Help or documentation is missing where the task is not self-evident",
+      "pt-BR": "Ajuda ou documentação ausente onde a tarefa não é evidente"
+    },
+    "check": {
+      "en": "For steps that stay hard to grasp even after the design is simplified, look for help the person can reach without leaving the task: brief, tied to that step and findable by search. (UX-A11Y-8 covers where the help entry point sits across screens.)",
+      "pt-BR": "Nos passos que continuam difíceis de entender mesmo com o desenho simplificado, procure ajuda que a pessoa alcance sem sair da tarefa: breve, ligada àquele passo e encontrável por busca. (O UX-A11Y-8 cobre onde fica a entrada da ajuda entre as telas.)"
+    },
+    "fix": {
+      "en": "Add concise in-context help for the non-obvious step.",
+      "pt-BR": "Incluir ajuda concisa no contexto para o passo pouco óbvio."
+    },
+    "evidence": {
+      "en": "The non-obvious step, the lack of help there, heuristic and the three severity factors.",
+      "pt-BR": "O passo pouco óbvio, a falta de ajuda nele, heurística e os três fatores de severidade."
+    },
+    "sources": [
+      "nng-heuristics#10",
+      "nng-heuristic-eval"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-1",
+    "lens": "L2",
+    "severity": "P0",
+    "title": {
+      "en": "Destructive or irreversible action fires with no confirmation naming the object and no undo",
+      "pt-BR": "Ação destrutiva ou irreversível dispara sem confirmação que nomeie o objeto e sem desfazer"
+    },
+    "check": {
+      "en": "Find actions that delete, send to another system, close a period or overwrite. Does the first click execute it? Is there a confirmation that names the object and the consequence, or an undo window?",
+      "pt-BR": "Encontre ações que excluem, enviam a outro sistema, fecham um período ou sobrescrevem. O primeiro clique executa? Existe confirmação que nomeia o objeto e a consequência, ou janela de desfazer?"
+    },
+    "fix": {
+      "en": "Add a confirmation with the object's name and the consequence, or an undo for a few seconds.",
+      "pt-BR": "Incluir confirmação com o nome do objeto e a consequência, ou desfazer por alguns segundos."
+    },
+    "evidence": {
+      "en": "The control, the handler (or network call) it triggers, and the absence of a confirmation or undo step.",
+      "pt-BR": "O controle, o handler (ou chamada de rede) que ele dispara e a ausência de confirmação ou desfazer."
+    },
+    "sources": [
+      "nng-heuristics#3",
+      "norman-doet#5",
+      "material3",
+      "apple-hig"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-3",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Action is allowed although it will certainly fail",
+      "pt-BR": "Ação permitida que vai falhar com certeza"
+    },
+    "check": {
+      "en": "For each action with preconditions (a required selection, a state, a permission), is the control enabled while the precondition is false?",
+      "pt-BR": "Para cada ação com pré-condição (seleção obrigatória, estado, permissão), o controle fica habilitado enquanto a pré-condição é falsa?"
+    },
+    "fix": {
+      "en": "Disable it and say why, or constrain the input so the failure cannot occur.",
+      "pt-BR": "Desabilitar e dizer o motivo, ou restringir a entrada para que a falha não possa ocorrer."
+    },
+    "evidence": {
+      "en": "The control state and the precondition that is false, plus the error the click produces.",
+      "pt-BR": "O estado do controle e a pré-condição que é falsa, mais o erro que o clique produz."
+    },
+    "sources": [
+      "nng-heuristics#5",
+      "norman-doet#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-2",
+    "lens": "L2",
+    "severity": "P0",
+    "title": {
+      "en": "Binary choice shown as a number field or 0/1",
+      "pt-BR": "Escolha binária mostrada como campo numérico ou 0/1"
+    },
+    "check": {
+      "en": "Find inputs that capture a yes/no or either/or value. Are they a numeric field, or a text field expecting 0 and 1?",
+      "pt-BR": "Encontre entradas que capturam sim/não ou uma de duas opções. São um campo numérico ou de texto que espera 0 e 1?"
+    },
+    "fix": {
+      "en": "Use a toggle, or two labelled options whose names say what each means. Default severity P0 reflects the risk of a business error and can be lowered by the profile.",
+      "pt-BR": "Usar um interruptor, ou duas opções rotuladas cujos nomes dizem o que cada uma significa. A severidade padrão P0 reflete o risco de erro de negócio e pode ser rebaixada pelo perfil."
+    },
+    "evidence": {
+      "en": "Label literal, input type (number/min/max) and the two values it accepts.",
+      "pt-BR": "Rótulo literal, tipo da entrada (number/min/max) e os dois valores que ela aceita."
+    },
+    "sources": [
+      "nng-heuristics#2",
+      "norman-doet#4"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-4",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Validation error is generic or far from the field",
+      "pt-BR": "Erro de validação genérico ou longe do campo"
+    },
+    "check": {
+      "en": "Submit the form invalid. Does each message say what to fix, sit next to its field, and (on submit) is there a summary that leads to each error? Or is it a single 'invalid form' line or an alert box?",
+      "pt-BR": "Envie o formulário inválido. Cada mensagem diz o que corrigir, fica junto do campo e (no envio) há um resumo que leva a cada erro? Ou é uma única linha 'formulário inválido' ou um alert?"
+    },
+    "fix": {
+      "en": "Write an actionable message next to the field, linked to it, plus a summary on submit.",
+      "pt-BR": "Escrever mensagem acionável junto do campo, ligada a ele, mais um resumo no envio."
+    },
+    "evidence": {
+      "en": "The message literal, its position relative to the field and whether it is programmatically tied to the control.",
+      "pt-BR": "A mensagem literal, sua posição em relação ao campo e se está ligada ao controle por código."
+    },
+    "wcag": "3.3.1",
+    "sources": [
+      "govuk-design-system#error-summary",
+      "govuk-design-system#error-message",
+      "wcag22#3.3.1",
+      "wcag22#3.3.3",
+      "nng-heuristics#9"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-8",
+    "lens": "L2",
+    "severity": "P2",
+    "title": {
+      "en": "Input mask rejects pasted formatted values, or input type is wrong",
+      "pt-BR": "Máscara recusa valor colado formatado, ou tipo de entrada errado"
+    },
+    "check": {
+      "en": "Paste a value with and without punctuation (an identifier, a date, an amount) into the field. Is it accepted and normalised? Is the input type and keyboard right for the data?",
+      "pt-BR": "Cole um valor com e sem pontuação (identificador, data, valor) no campo. É aceito e normalizado? O tipo de entrada e o teclado são os certos para o dado?"
+    },
+    "fix": {
+      "en": "Normalise the input and pick the right input type or mode.",
+      "pt-BR": "Normalizar a entrada e escolher o tipo ou modo de entrada certo."
+    },
+    "evidence": {
+      "en": "The pasted value, the result (accepted/rejected) and the input type used.",
+      "pt-BR": "O valor colado, o resultado (aceito/recusado) e o tipo de entrada usado."
+    },
+    "sources": [
+      "laws-of-ux#postels-law",
+      "wroblewski-web-form-design#help-and-validation"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-1",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Missing signifier: nothing tells the person an action exists or how to do it",
+      "pt-BR": "Significante ausente: nada diz que a ação existe nem como fazê-la"
+    },
+    "check": {
+      "en": "For each action, ask what signals it before the first try. Is an interactive thing styled like plain text, is an action reachable only by hover, long press, a hidden gesture or an unlabeled icon? Can a first-time user find it without being told?",
+      "pt-BR": "Para cada ação, pergunte o que a sinaliza antes da primeira tentativa. Algo interativo tem aparência de texto comum, a ação só aparece com hover, toque longo, gesto escondido ou ícone sem rótulo? Quem usa pela primeira vez a encontra sem ser avisado?"
+    },
+    "fix": {
+      "en": "Make the action visible: a control-like appearance, a label, or a visible cue for the gesture.",
+      "pt-BR": "Tornar a ação visível: aparência de controle, rótulo, ou pista visível para o gesto."
+    },
+    "evidence": {
+      "en": "The action, how it is revealed (hover, gesture, nothing) and what a first-time walk-through did or did not discover.",
+      "pt-BR": "A ação, como ela é revelada (hover, gesto, nada) e o que um percurso de primeira vez descobriu ou não."
+    },
+    "sources": [
+      "norman-doet#1",
+      "norman-doet#4"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-2",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "The effect of the action is not perceivable where the person acted",
+      "pt-BR": "O efeito da ação não é perceptível onde a pessoa agiu"
+    },
+    "check": {
+      "en": "Perform the action and look only at the current screen. Can the person tell whether it was received, is in progress, finished or failed? Watch for effects that land in another view, arrive later, or distinguish nothing between 'sent' and 'done'. (UX-EST-5 owns the success confirmation and the button state.)",
+      "pt-BR": "Execute a ação e olhe só a tela atual. A pessoa sabe se foi recebida, está em andamento, terminou ou falhou? Atenção a efeitos que caem em outra visão, chegam depois, ou não distinguem 'enviado' de 'concluído'. (O UX-EST-5 cobre a confirmação de sucesso e o estado do botão.)"
+    },
+    "fix": {
+      "en": "Show the result at the point of action, with distinct wording for received, in progress, done and failed.",
+      "pt-BR": "Mostrar o resultado no ponto da ação, com redação distinta para recebido, em andamento, concluído e falhou."
+    },
+    "evidence": {
+      "en": "Before/after screens of the action, and the network or log record showing what really happened.",
+      "pt-BR": "Telas antes e depois da ação, e o registro de rede ou de log mostrando o que de fato aconteceu."
+    },
+    "sources": [
+      "norman-doet#1",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-3",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Double click or resubmission runs the action twice",
+      "pt-BR": "Clique duplo ou reenvio executa a ação duas vezes"
+    },
+    "check": {
+      "en": "Trigger the action twice quickly (double click, Enter held, retry on slow response). Does the handler or the network show two executions, or is there a guard (disabled control, idempotency, in-flight lock)? A guard only on the button is not enough if the keyboard or a retry bypasses it.",
+      "pt-BR": "Dispare a ação duas vezes rápido (clique duplo, Enter pressionado, tentar de novo numa resposta lenta). O handler ou a rede mostram duas execuções, ou há guarda (controle desabilitado, idempotência, trava em andamento)? Guarda só no botão não basta se o teclado ou uma nova tentativa a contornam."
+    },
+    "fix": {
+      "en": "Guard the handler (in-flight lock or idempotency key), not only the button.",
+      "pt-BR": "Proteger o handler (trava em andamento ou chave de idempotência), não só o botão."
+    },
+    "evidence": {
+      "en": "Number of requests observed for one intended action, with timestamps.",
+      "pt-BR": "Número de requisições observadas para uma ação pretendida, com horários."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-4",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Keyboard shortcut ignores the disabled state of its action",
+      "pt-BR": "Atalho de teclado ignora o estado desabilitado da ação"
+    },
+    "check": {
+      "en": "For each shortcut, put the action in the state where its button is disabled (no selection, running, no permission) and press the shortcut. Does it still fire?",
+      "pt-BR": "Para cada atalho, coloque a ação no estado em que o botão está desabilitado (sem seleção, em execução, sem permissão) e aperte o atalho. Ele ainda dispara?"
+    },
+    "fix": {
+      "en": "Make the shortcut handler check the same condition as the control.",
+      "pt-BR": "Fazer o handler do atalho checar a mesma condição do controle."
+    },
+    "evidence": {
+      "en": "The state, the shortcut pressed and the action that still executed (record or log).",
+      "pt-BR": "O estado, o atalho apertado e a ação que mesmo assim executou (registro ou log)."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#5",
+      "nng-heuristics#7"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-5",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Interruption loses work or leaves a half-applied state, with no way to resume",
+      "pt-BR": "Interrupção perde o trabalho ou deixa estado pela metade, sem como retomar"
+    },
+    "check": {
+      "en": "Interrupt the task midway (close the tab, lose the session, navigate away, reconnect later). Is the entered work kept, is the half-done operation recoverable, and does the screen say where the person was?",
+      "pt-BR": "Interrompa a tarefa no meio (feche a aba, perca a sessão, navegue para outro lugar, volte depois). O trabalho preenchido é guardado, a operação pela metade é recuperável, e a tela diz onde a pessoa estava?"
+    },
+    "fix": {
+      "en": "Persist drafts and progress; on return, offer to resume or clean up.",
+      "pt-BR": "Persistir rascunhos e progresso; ao voltar, oferecer retomar ou limpar."
+    },
+    "evidence": {
+      "en": "The interruption performed and what the person found when coming back (state, data, message).",
+      "pt-BR": "A interrupção feita e o que a pessoa encontrou ao voltar (estado, dado, mensagem)."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-6",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "A light-looking control triggers a heavy operation with no warning (for example, a filter change)",
+      "pt-BR": "Controle de aparência leve dispara operação pesada sem aviso (por exemplo, mudança de filtro)"
+    },
+    "check": {
+      "en": "Change each filter, tab or option and time what follows. Does a change that looks cheap start an expensive scan, export or recomputation automatically? Is the cost announced or the run left to an explicit button?",
+      "pt-BR": "Mude cada filtro, aba ou opção e meça o que acontece. Uma mudança que parece barata inicia uma varredura, exportação ou recálculo caro automaticamente? O custo é anunciado ou a execução fica para um botão explícito?"
+    },
+    "fix": {
+      "en": "Debounce or ask for an explicit run; say that it will take time before starting.",
+      "pt-BR": "Atrasar a execução ou pedir execução explícita; avisar que vai demorar antes de começar."
+    },
+    "evidence": {
+      "en": "The control, the time in ms or seconds the operation took, and whether anything warned about it.",
+      "pt-BR": "O controle, o tempo em ms ou segundos que a operação levou e se algo avisou sobre isso."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-response-times",
+      "nng-heuristics#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-7",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Irreversible action sits where slips happen",
+      "pt-BR": "Ação irreversível posicionada onde deslizes acontecem"
+    },
+    "check": {
+      "en": "Look at where irreversible actions are placed. Are they next to a frequent, harmless action, styled like it, or in the same position as the opposite action in another step? (UX-FLUXO-1 owns the missing confirmation or undo.)",
+      "pt-BR": "Veja onde ficam as ações irreversíveis. Estão ao lado de uma ação frequente e inofensiva, com o mesmo estilo, ou na mesma posição da ação oposta em outro passo? (O UX-FLUXO-1 cobre a falta de confirmação ou desfazer.)"
+    },
+    "fix": {
+      "en": "Separate them in space and style; do not let the usual hand movement land on them.",
+      "pt-BR": "Separá-las no espaço e no estilo; não deixar o movimento habitual da mão cair nelas."
+    },
+    "evidence": {
+      "en": "Screenshot with the distance in px to the nearest frequent action, and the styles compared.",
+      "pt-BR": "Captura com a distância em px até a ação frequente mais próxima, e os estilos comparados."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#5",
+      "material3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-8",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Long batch cannot be cancelled or paused",
+      "pt-BR": "Lote longo sem cancelar nem pausar"
+    },
+    "check": {
+      "en": "Start a long batch (many items, minutes). Can the person cancel or pause it, see what is done so far, and leave without losing the work already completed?",
+      "pt-BR": "Inicie um lote longo (muitos itens, minutos). A pessoa pode cancelar ou pausar, ver o que já foi feito e sair sem perder o trabalho concluído?"
+    },
+    "fix": {
+      "en": "Add cancel (and pause when possible) and keep the completed part.",
+      "pt-BR": "Incluir cancelar (e pausar quando possível) e manter a parte concluída."
+    },
+    "evidence": {
+      "en": "Batch size and duration, the controls available during the run and what happened on leaving.",
+      "pt-BR": "Tamanho e duração do lote, os controles disponíveis durante a execução e o que ocorreu ao sair."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-9",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Partial failure in a batch is not reported per item",
+      "pt-BR": "Falha parcial em lote não é informada por item"
+    },
+    "check": {
+      "en": "Make some items of a batch fail. Does the result say which ones failed and why, and let the person retry only those? Or does it say 'done' or one generic error?",
+      "pt-BR": "Faça alguns itens de um lote falharem. O resultado diz quais falharam e por quê, e deixa tentar de novo só esses? Ou diz 'concluído' ou um erro genérico?"
+    },
+    "fix": {
+      "en": "Report success and failure per item and offer to reprocess only the failed ones.",
+      "pt-BR": "Informar sucesso e falha por item e oferecer reprocessar só os que falharam."
+    },
+    "evidence": {
+      "en": "Counts of items ok/failed in the run and the message shown.",
+      "pt-BR": "Contagens de itens ok e com falha na execução e a mensagem exibida."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#9"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-10",
+    "lens": "L2",
+    "severity": "P2",
+    "title": {
+      "en": "Control is far from, or laid out in a different order than, the thing it affects",
+      "pt-BR": "Controle longe da coisa que afeta, ou em ordem diferente dela"
+    },
+    "check": {
+      "en": "Check that each control sits next to what it changes and that the order of controls matches the order of the things (natural mapping). Does the person have to guess which control belongs to which object?",
+      "pt-BR": "Confira se cada controle fica junto do que altera e se a ordem dos controles corresponde à ordem das coisas (mapeamento natural). A pessoa precisa adivinhar qual controle pertence a qual objeto?"
+    },
+    "fix": {
+      "en": "Place the control beside its object and keep orders aligned.",
+      "pt-BR": "Colocar o controle ao lado do objeto e manter as ordens alinhadas."
+    },
+    "evidence": {
+      "en": "The control, the object it affects and the distance or order mismatch.",
+      "pt-BR": "O controle, o objeto que ele afeta e a distância ou a divergência de ordem."
+    },
+    "sources": [
+      "norman-doet#4"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-NORM-11",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "Automation changes data without showing what it did or how to override it",
+      "pt-BR": "Automação altera dados sem mostrar o que fez nem como desfazer"
+    },
+    "check": {
+      "en": "Find automatic actions (auto-fill, auto-classification, scheduled changes). Does the person see what the system did, why, and how to correct or turn it off? Does it become hard to take over when the automation errs?",
+      "pt-BR": "Encontre ações automáticas (preenchimento, classificação, mudanças agendadas). A pessoa vê o que o sistema fez, por quê, e como corrigir ou desligar? Fica difícil assumir o controle quando a automação erra?"
+    },
+    "fix": {
+      "en": "Show what was done, the reason and an override.",
+      "pt-BR": "Mostrar o que foi feito, o motivo e uma forma de sobrepor."
+    },
+    "evidence": {
+      "en": "The automatic action, whether its effect is visible and the override path (or its absence).",
+      "pt-BR": "A ação automática, se o efeito é visível e o caminho para sobrepor (ou a falta dele)."
+    },
+    "sources": [
+      "norman-doet#5",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-4",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "Decision point with many equivalent options and no recommended default",
+      "pt-BR": "Ponto de decisão com muitas opções equivalentes e sem padrão recomendado"
+    },
+    "check": {
+      "en": "Count the options at the decision point. Is one marked as the usual choice, and are the rare ones tucked away?",
+      "pt-BR": "Conte as opções no ponto de decisão. Alguma está marcada como a escolha usual, e as raras ficam recolhidas?"
+    },
+    "fix": {
+      "en": "Mark a default and move the rare options behind 'more options'.",
+      "pt-BR": "Marcar um padrão e mover as opções raras para 'mais opções'."
+    },
+    "evidence": {
+      "en": "Number of options visible and whether a default is marked.",
+      "pt-BR": "Número de opções visíveis e se há padrão marcado."
+    },
+    "sources": [
+      "laws-of-ux#hicks-law",
+      "nng-heuristics#8"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-5",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "The person is asked for something the system already knows or can infer",
+      "pt-BR": "Pede-se à pessoa algo que o sistema já sabe ou pode inferir"
+    },
+    "check": {
+      "en": "For each input, can the value be taken from context, from a previous step or from existing records? (UX-FORM-6 owns the case of re-asking a value given earlier in the same journey.)",
+      "pt-BR": "Para cada entrada, o valor pode vir do contexto, de um passo anterior ou de registros existentes? (O UX-FORM-6 cobre o caso de pedir de novo um valor dado antes na mesma jornada.)"
+    },
+    "fix": {
+      "en": "Prefill or infer, and let the person correct it.",
+      "pt-BR": "Preencher ou inferir, deixando a pessoa corrigir."
+    },
+    "evidence": {
+      "en": "The field and where the system already holds its value.",
+      "pt-BR": "O campo e onde o sistema já guarda o valor."
+    },
+    "sources": [
+      "laws-of-ux#teslers-law",
+      "nng-heuristics#6"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-1",
+    "lens": "L3",
+    "severity": "P0",
+    "title": {
+      "en": "Person must type a code from a known list instead of picking by name",
+      "pt-BR": "A pessoa digita um código de uma lista conhecida em vez de escolher pelo nome"
+    },
+    "check": {
+      "en": "Look for fields that ask for codes, ids or comma-separated lists whose valid values the system already knows. Can the person recognise the options by name instead of remembering codes?",
+      "pt-BR": "Procure campos que pedem códigos, ids ou listas separadas por vírgula cujos valores válidos o sistema já conhece. A pessoa reconhece as opções pelo nome em vez de lembrar códigos?"
+    },
+    "fix": {
+      "en": "Use a searchable selector that shows the name; keep the code as secondary text. Default severity P0 reflects the risk of a business error and can be lowered by the profile.",
+      "pt-BR": "Usar seletor com busca que mostra o nome; o código vira texto secundário. A severidade padrão P0 reflete o risco de erro de negócio e pode ser rebaixada pelo perfil."
+    },
+    "evidence": {
+      "en": "Field label, placeholder or hint literal, plus the known list it should have been a selector for.",
+      "pt-BR": "Rótulo, placeholder ou dica literais do campo, mais a lista conhecida que deveria ser um seletor."
+    },
+    "sources": [
+      "nng-heuristics#6",
+      "wroblewski-web-form-design#help-and-validation"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-HIER-1",
+    "lens": "L3",
+    "severity": "P1",
+    "title": {
+      "en": "More than one primary action with the same weight in one context",
+      "pt-BR": "Mais de uma ação primária com o mesmo peso no mesmo contexto"
+    },
+    "check": {
+      "en": "Count the primary-styled actions visible in each context (page, dialog, row). More than one with equal weight is a finding; the count is the evidence.",
+      "pt-BR": "Conte as ações com estilo primário visíveis em cada contexto (página, diálogo, linha). Mais de uma com o mesmo peso é achado; a contagem é a evidência."
+    },
+    "fix": {
+      "en": "Keep one primary; demote the others to secondary or to a menu.",
+      "pt-BR": "Manter uma primária; rebaixar as demais a secundárias ou a um menu."
+    },
+    "evidence": {
+      "en": "Number of primary actions in the context and their labels.",
+      "pt-BR": "Número de ações primárias no contexto e seus rótulos."
+    },
+    "sources": [
+      "refactoring-ui#hierarchy",
+      "krug-dont-make-me-think#3",
+      "material3",
+      "laws-of-ux#hicks-law"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-HIER-2",
+    "lens": "L3",
+    "severity": "P1",
+    "title": {
+      "en": "The screen's answer is below detail or has the same weight",
+      "pt-BR": "A resposta da tela está abaixo do detalhe ou com o mesmo peso dele"
+    },
+    "check": {
+      "en": "State the question the screen answers, then find the element that answers it (verdict, total, deviation). Is it the strongest and highest element, or is it buried among equal ones?",
+      "pt-BR": "Diga a pergunta que a tela responde e encontre o elemento que a responde (veredito, total, desvio). É o mais forte e mais alto, ou está enterrado entre iguais?"
+    },
+    "fix": {
+      "en": "Put the answer on top and make it visually stronger than the detail.",
+      "pt-BR": "Colocar a resposta no topo e mais forte que o detalhe."
+    },
+    "evidence": {
+      "en": "The question, the answering element and its position and weight versus the others.",
+      "pt-BR": "A pergunta, o elemento que responde e sua posição e peso frente aos demais."
+    },
+    "sources": [
+      "refactoring-ui#hierarchy",
+      "krug-dont-make-me-think#2-3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-1",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "Single-choice list too long, with no search and no grouping",
+      "pt-BR": "Lista de escolha única longa demais, sem busca e sem agrupamento"
+    },
+    "check": {
+      "en": "Count the options of each selector or menu. Above about 7 with no search, grouping or recent/default choice, the decision time grows; the count is the evidence.",
+      "pt-BR": "Conte as opções de cada seletor ou menu. Acima de umas 7, sem busca, agrupamento ou escolha recente/padrão, o tempo de decisão cresce; a contagem é a evidência."
+    },
+    "fix": {
+      "en": "Add search, group the options, or surface the common ones first.",
+      "pt-BR": "Incluir busca, agrupar as opções ou trazer as comuns primeiro."
+    },
+    "evidence": {
+      "en": "Number of options and whether search/grouping/default exist.",
+      "pt-BR": "Número de opções e se existem busca, agrupamento ou padrão."
+    },
+    "sources": [
+      "laws-of-ux#hicks-law",
+      "laws-of-ux#millers-law"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-2",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "Frequent target is small or far from the point of attention",
+      "pt-BR": "Alvo frequente é pequeno ou distante do ponto de atenção"
+    },
+    "check": {
+      "en": "Measure the size (px) and the distance (px) from the related content to a frequently used control. A frequent action between 24 px (the WCAG minimum, owned by UX-A11Y-5) and about 44 px, or far from the object it acts on, costs time.",
+      "pt-BR": "Meça o tamanho (px) e a distância (px) do conteúdo relacionado até um controle muito usado. Uma ação frequente entre 24 px (mínimo do WCAG, cobrido pelo UX-A11Y-5) e uns 44 px, ou longe do objeto em que age, custa tempo."
+    },
+    "fix": {
+      "en": "Enlarge the target or bring it closer to the object.",
+      "pt-BR": "Aumentar o alvo ou aproximá-lo do objeto."
+    },
+    "evidence": {
+      "en": "Width x height in px, distance in px and how often the action is used.",
+      "pt-BR": "Largura x altura em px, distância em px e a frequência de uso da ação."
+    },
+    "sources": [
+      "laws-of-ux#fitts-law",
+      "wcag22#2.5.8"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-3",
+    "lens": "L3",
+    "severity": "P1",
+    "title": {
+      "en": "Response above ~400 ms with no feedback",
+      "pt-BR": "Resposta acima de ~400 ms sem retorno"
+    },
+    "check": {
+      "en": "Time the interactions (network trace). When an action takes more than about 400 ms, is there immediate feedback (state change, indicator)? (UX-EST-2 owns the missing loading branch in code; this is the measured case.)",
+      "pt-BR": "Meça o tempo das interações (rastro de rede). Quando uma ação leva mais de uns 400 ms, há retorno imediato (mudança de estado, indicador)? (O UX-EST-2 cobre o ramo de carregando ausente no código; este é o caso medido.)"
+    },
+    "fix": {
+      "en": "Give feedback within the threshold; use a skeleton or an indicator for longer waits.",
+      "pt-BR": "Dar retorno dentro do limiar; usar esqueleto ou indicador para esperas mais longas."
+    },
+    "evidence": {
+      "en": "Measured ms from the action to the first visible response, per interaction.",
+      "pt-BR": "ms medidos da ação até a primeira resposta visível, por interação."
+    },
+    "sources": [
+      "laws-of-ux#doherty-threshold",
+      "nng-response-times"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-4",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "Grouping by proximity fails: space within a group is not smaller than between groups",
+      "pt-BR": "Agrupamento por proximidade falha: o espaço dentro do grupo não é menor que entre grupos"
+    },
+    "check": {
+      "en": "Measure the spacing within each group and between neighbouring groups. If they are equal or inverted, the eye groups the wrong things; report both numbers.",
+      "pt-BR": "Meça o espaçamento dentro de cada grupo e entre grupos vizinhos. Se são iguais ou invertidos, o olho agrupa as coisas erradas; informe os dois números."
+    },
+    "fix": {
+      "en": "Make spacing within the group clearly smaller than between groups, or add a common region.",
+      "pt-BR": "Deixar o espaçamento dentro do grupo claramente menor que entre grupos, ou criar uma região comum."
+    },
+    "evidence": {
+      "en": "Spacing in px inside versus between groups, with the elements involved.",
+      "pt-BR": "Espaçamento em px dentro versus entre grupos, com os elementos envolvidos."
+    },
+    "sources": [
+      "laws-of-ux#law-of-proximity",
+      "laws-of-ux#law-of-common-region",
+      "refactoring-ui#layout-spacing"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-5",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "A common convention is broken without reason",
+      "pt-BR": "Convenção comum quebrada sem motivo"
+    },
+    "check": {
+      "en": "Name the convention (position of search, behaviour of the logo, meaning of an icon, place of 'back') and count how many well-known products follow it. A deviation costs extra clicks or hesitation: report the number of references and the extra steps.",
+      "pt-BR": "Nomeie a convenção (posição da busca, comportamento do logotipo, significado de um ícone, lugar do 'voltar') e conte quantos produtos conhecidos a seguem. O desvio custa cliques extras ou hesitação: informe o número de referências e os passos a mais."
+    },
+    "fix": {
+      "en": "Follow the convention, or justify the deviation and teach it at the point of use.",
+      "pt-BR": "Seguir a convenção, ou justificar o desvio e ensiná-lo no ponto de uso."
+    },
+    "evidence": {
+      "en": "The convention, number of reference products following it (at least 3) and the extra clicks or steps measured.",
+      "pt-BR": "A convenção, o número de produtos de referência que a seguem (pelo menos 3) e os cliques ou passos extras medidos."
+    },
+    "sources": [
+      "laws-of-ux#jakobs-law",
+      "nng-heuristics#4"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-6",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "Long run of ungrouped fields or items",
+      "pt-BR": "Sequência longa de campos ou itens sem agrupamento"
+    },
+    "check": {
+      "en": "Count the fields or items shown in one block with no sections. Beyond about 7 without chunking into labelled groups, the person has to hold too much; report the count.",
+      "pt-BR": "Conte os campos ou itens mostrados num bloco sem seções. Acima de uns 7 sem divisão em grupos rotulados, a pessoa precisa segurar demais; informe a contagem."
+    },
+    "fix": {
+      "en": "Group into labelled sections of a few items each.",
+      "pt-BR": "Agrupar em seções rotuladas de poucos itens cada."
+    },
+    "evidence": {
+      "en": "Number of ungrouped fields or items in the block.",
+      "pt-BR": "Número de campos ou itens sem agrupamento no bloco."
+    },
+    "sources": [
+      "laws-of-ux#millers-law",
+      "laws-of-ux#chunking"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-7",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "The task forces the person to carry a value from one screen to another",
+      "pt-BR": "A tarefa obriga a pessoa a levar um valor de uma tela para outra"
+    },
+    "check": {
+      "en": "Walk the task. Count the values the person must read on one screen and remember or retype on another. Each one is a memory load the screen could remove.",
+      "pt-BR": "Percorra a tarefa. Conte os valores que a pessoa precisa ler numa tela e lembrar ou redigitar em outra. Cada um é uma carga de memória que a tela poderia eliminar."
+    },
+    "fix": {
+      "en": "Carry the value along, show it where it is needed, or let it be picked.",
+      "pt-BR": "Levar o valor junto, mostrá-lo onde é necessário ou permitir escolhê-lo."
+    },
+    "evidence": {
+      "en": "Number of values carried and the two screens involved.",
+      "pt-BR": "Número de valores carregados e as duas telas envolvidas."
+    },
+    "sources": [
+      "laws-of-ux#millers-law",
+      "nng-heuristics#6"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-LEI-8",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "A frequent task takes more steps than needed",
+      "pt-BR": "Tarefa frequente com mais passos do que o necessário"
+    },
+    "check": {
+      "en": "Count the clicks and screens a frequent task needs from the starting point to the goal, and compare with the minimum the data allows. Report both numbers.",
+      "pt-BR": "Conte os cliques e telas que uma tarefa frequente exige do ponto de partida até o objetivo e compare com o mínimo que os dados permitem. Informe os dois números."
+    },
+    "fix": {
+      "en": "Remove steps the system can infer; bring the action closer to where the task starts.",
+      "pt-BR": "Remover passos que o sistema pode inferir; aproximar a ação de onde a tarefa começa."
+    },
+    "evidence": {
+      "en": "Clicks and screens counted versus the minimum, with the path walked.",
+      "pt-BR": "Cliques e telas contados versus o mínimo, com o percurso percorrido."
+    },
+    "sources": [
+      "laws-of-ux#teslers-law",
+      "laws-of-ux#hicks-law",
+      "jtbd-ulwick#job-map"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-JORN-2",
+    "lens": "L4",
+    "severity": "P1",
+    "title": {
+      "en": "A journey step has no exit on the screen; the person must leave to finish",
+      "pt-BR": "Etapa da jornada sem saída na tela: a pessoa precisa sair para concluir"
+    },
+    "check": {
+      "en": "Walk the task end to end. Is there a step where the person must copy a value, open another tool or ask someone because the screen offers no action or deep link for it?",
+      "pt-BR": "Percorra a tarefa de ponta a ponta. Existe um passo em que a pessoa precisa copiar um valor, abrir outra ferramenta ou perguntar a alguém porque a tela não oferece ação nem link direto?"
+    },
+    "fix": {
+      "en": "Bring the action in, or deep-link to the exact place where the step is completed.",
+      "pt-BR": "Trazer a ação para dentro, ou apontar um link direto para o lugar exato onde a etapa se conclui."
+    },
+    "evidence": {
+      "en": "Trace of the walk-through showing the step where the person leaves the screen.",
+      "pt-BR": "Rastro do percurso mostrando o passo em que a pessoa sai da tela."
+    },
+    "sources": [
+      "nng-journey-mapping",
+      "norman-doet#2"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-JORN-3",
+    "lens": "L4",
+    "severity": "P2",
+    "title": {
+      "en": "The journey ends without confirming the goal was reached",
+      "pt-BR": "A jornada termina sem confirmar que o objetivo foi atingido"
+    },
+    "check": {
+      "en": "Complete the task and look at the last thing shown. Does it say what changed and what the next step is, or does the person just land back on a list?",
+      "pt-BR": "Conclua a tarefa e olhe a última coisa mostrada. Ela diz o que mudou e qual o próximo passo, ou a pessoa apenas volta a uma lista?"
+    },
+    "fix": {
+      "en": "Add a final state that names what changed and offers the next step.",
+      "pt-BR": "Incluir um estado final que diz o que mudou e oferece o próximo passo."
+    },
+    "evidence": {
+      "en": "Screenshot or description of the last state reached after completing the task.",
+      "pt-BR": "Captura ou descrição do último estado alcançado após concluir a tarefa."
+    },
+    "sources": [
+      "laws-of-ux#peak-end-rule",
+      "laws-of-ux#goal-gradient"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-JORN-4",
+    "lens": "L4",
+    "severity": "P2",
+    "title": {
+      "en": "A neighbouring step of the job is forgotten",
+      "pt-BR": "Etapa vizinha do trabalho esquecida"
+    },
+    "check": {
+      "en": "Lay the job map (define, prepare, confirm, execute, monitor, modify, conclude) over the screens. Is a step on either side of the one that was built left without any support?",
+      "pt-BR": "Sobreponha o mapa do trabalho (definir, preparar, confirmar, executar, monitorar, ajustar, concluir) às telas. Alguma etapa antes ou depois da construída ficou sem nenhum apoio?"
+    },
+    "fix": {
+      "en": "Cover the missing step on the screen or state explicitly that it happens elsewhere and how the person gets there.",
+      "pt-BR": "Cobrir a etapa que falta na tela, ou declarar que ela acontece fora e como a pessoa chega lá."
+    },
+    "evidence": {
+      "en": "The job map with the uncovered step marked, and the screens inspected.",
+      "pt-BR": "O mapa do trabalho com a etapa descoberta marcada e as telas inspecionadas."
+    },
+    "sources": [
+      "jtbd-ulwick#job-map",
+      "nng-journey-mapping"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-IA-1",
+    "lens": "L4",
+    "severity": "P1",
+    "title": {
+      "en": "Grouping or route mirrors the data model, not the user's goal",
+      "pt-BR": "Agrupamento ou rota espelha o modelo de dados, não o objetivo da pessoa"
+    },
+    "check": {
+      "en": "Read menu items, tab names and routes. Are they named after tables or internal entities instead of what the person is trying to do?",
+      "pt-BR": "Leia itens de menu, nomes de abas e rotas. Eles levam o nome de tabelas ou entidades internas em vez do que a pessoa quer fazer?"
+    },
+    "fix": {
+      "en": "Regroup and rename by goal ('Month-end close', not the table name).",
+      "pt-BR": "Reagrupar e renomear pelo objetivo ('Fechar o mês', não o nome da tabela)."
+    },
+    "evidence": {
+      "en": "The label or route literal and the data-model term it mirrors.",
+      "pt-BR": "O rótulo ou rota literal e o termo do modelo de dados que ele espelha."
+    },
+    "sources": [
+      "norman-doet#1-2",
+      "nng-heuristics#2"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-IA-2",
+    "lens": "L4",
+    "severity": "P2",
+    "title": {
+      "en": "Page does not answer 'where am I'",
+      "pt-BR": "A página não responde 'onde estou'"
+    },
+    "check": {
+      "en": "Open the page cold. Is there a title that names the content, an active state in the navigation, and (when deep) a way to see the parent?",
+      "pt-BR": "Abra a página sem contexto. Há título que nomeia o conteúdo, estado ativo na navegação e (quando profunda) um jeito de ver o nível acima?"
+    },
+    "fix": {
+      "en": "Give the page a human title and mark the active item.",
+      "pt-BR": "Dar à página um título humano e marcar o item ativo."
+    },
+    "evidence": {
+      "en": "Screenshot of the top of the page and the navigation with no active item or title.",
+      "pt-BR": "Captura do topo da página e da navegação sem item ativo ou título."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "krug-dont-make-me-think#6"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-IA-4",
+    "lens": "L4",
+    "severity": "P2",
+    "title": {
+      "en": "Filter, search or pagination is not kept in the URL",
+      "pt-BR": "Filtro, busca ou paginação não fica na URL"
+    },
+    "check": {
+      "en": "Apply a filter, search and go to page 2, then reload or copy the link into another tab. Do the filter, query and page survive?",
+      "pt-BR": "Aplique um filtro, uma busca e vá à página 2; depois recarregue ou cole o link em outra aba. Filtro, termo e página sobrevivem?"
+    },
+    "fix": {
+      "en": "Keep these in search params so the view can be shared and restored. (UX-FLUXO-7 covers the rest of the view state.)",
+      "pt-BR": "Guardar nos parâmetros da URL para a visão poder ser compartilhada e restaurada. (O UX-FLUXO-7 cobre o resto do estado da visão.)"
+    },
+    "evidence": {
+      "en": "URL before and after the interaction, and the state lost on reload.",
+      "pt-BR": "URL antes e depois da interação, e o estado perdido ao recarregar."
+    },
+    "sources": [
+      "nng-heuristics#7",
+      "krug-dont-make-me-think#6"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-2",
+    "lens": "L4",
+    "severity": "P1",
+    "title": {
+      "en": "Flow has no way out, or going back drops what was entered",
+      "pt-BR": "Fluxo sem saída, ou voltar descarta o que foi preenchido"
+    },
+    "check": {
+      "en": "Start a multi-step task, fill something, then try cancel, back and close. Is there a visible cancel, and is the entered data still there when returning?",
+      "pt-BR": "Inicie uma tarefa de vários passos, preencha algo e tente cancelar, voltar e fechar. Existe cancelar visível, e o dado preenchido continua ali ao voltar?"
+    },
+    "fix": {
+      "en": "Show cancel clearly and keep the entered state across steps.",
+      "pt-BR": "Mostrar cancelar com clareza e manter o estado preenchido entre os passos."
+    },
+    "evidence": {
+      "en": "Trace: step, action taken (back/cancel), and the field that came back empty.",
+      "pt-BR": "Rastro: passo, ação feita (voltar/cancelar) e o campo que voltou vazio."
+    },
+    "sources": [
+      "nng-heuristics#3",
+      "govuk-design-system#question-pages"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-6",
+    "lens": "L4",
+    "severity": "P1",
+    "title": {
+      "en": "Going back loses context or makes the person pay the wait again",
+      "pt-BR": "Voltar perde o contexto ou faz a pessoa pagar a espera de novo"
+    },
+    "check": {
+      "en": "Open an item from a result that took time to load (a long list, a heavy query), then go back. Does the list return where it was, scrolled and filtered, and instantly? Or is the query re-run from scratch?",
+      "pt-BR": "Abra um item de um resultado que demorou a carregar (lista longa, consulta pesada) e volte. A lista retorna onde estava, rolada e filtrada, e na hora? Ou a consulta roda de novo do zero?"
+    },
+    "fix": {
+      "en": "Cache or restore the previous view on back; do not refetch what the person already waited for.",
+      "pt-BR": "Guardar ou restaurar a visão anterior ao voltar; não buscar de novo o que a pessoa já esperou."
+    },
+    "evidence": {
+      "en": "Elapsed ms of the first load versus the load after going back, and the position/filter state before and after.",
+      "pt-BR": "Tempo em ms do primeiro carregamento versus o carregamento depois de voltar, e a posição e o filtro antes e depois."
+    },
+    "sources": [
+      "nng-heuristics#3",
+      "nng-response-times",
+      "norman-doet#2"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-7",
+    "lens": "L4",
+    "severity": "P2",
+    "title": {
+      "en": "View state is not preserved in the URL",
+      "pt-BR": "Estado da visão não é preservado na URL"
+    },
+    "check": {
+      "en": "Change tab, sort order, selected item or expanded section, then reload and open the same link elsewhere. Does the same view come back?",
+      "pt-BR": "Troque aba, ordenação, item selecionado ou seção expandida; recarregue e abra o mesmo link em outro lugar. A mesma visão volta?"
+    },
+    "fix": {
+      "en": "Encode the view (tab, sort, selection) in the URL so a link reproduces what the person was looking at.",
+      "pt-BR": "Codificar a visão (aba, ordenação, seleção) na URL para que um link reproduza o que a pessoa via."
+    },
+    "evidence": {
+      "en": "URL before/after changing the view and the difference observed after reload.",
+      "pt-BR": "URL antes e depois de mudar a visão e a diferença observada após recarregar."
+    },
+    "sources": [
+      "nng-heuristics#7",
+      "krug-dont-make-me-think#6"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-1",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "List, table or chart has no empty state",
+      "pt-BR": "Lista, tabela ou gráfico sem estado vazio"
+    },
+    "check": {
+      "en": "Force the zero-results case. Does the screen render blank or only a header, or does it say which kind of empty it is and offer the next action?",
+      "pt-BR": "Force o caso de zero resultados. A tela fica em branco ou só com o cabeçalho, ou diz qual vazio é e oferece a próxima ação?"
+    },
+    "fix": {
+      "en": "Add an empty state that says which empty it is ('nothing created yet', 'no result for this filter') and the next action.",
+      "pt-BR": "Incluir um estado vazio que diz qual vazio é ('nada cadastrado ainda', 'nenhum resultado para este filtro') e a próxima ação."
+    },
+    "evidence": {
+      "en": "Screenshot of the provoked empty case, or the branch of code that is missing.",
+      "pt-BR": "Captura do caso vazio provocado, ou o ramo de código que falta."
+    },
+    "sources": [
+      "nng-empty-states",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-2",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "Async query has no loading state",
+      "pt-BR": "Consulta assíncrona sem estado de carregando"
+    },
+    "check": {
+      "en": "Throttle the network. Does the screen flash empty, or show 'no items' while the data is still on its way? Is there a skeleton or local indicator?",
+      "pt-BR": "Limite a rede. A tela pisca vazia, ou mostra 'nenhum item' enquanto o dado ainda chega? Há esqueleto ou indicador local?"
+    },
+    "fix": {
+      "en": "Show a skeleton shaped like the content; show 'empty' only after the response.",
+      "pt-BR": "Mostrar esqueleto no formato do conteúdo; mostrar 'vazio' só depois da resposta."
+    },
+    "evidence": {
+      "en": "Screenshot during the throttled load, or the query call with no loading branch.",
+      "pt-BR": "Captura durante o carregamento limitado, ou a chamada de consulta sem ramo de carregando."
+    },
+    "sources": [
+      "nng-response-times",
+      "nng-progress-indicators",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-3",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "Error has no cause and no way out",
+      "pt-BR": "Erro sem causa e sem saída"
+    },
+    "check": {
+      "en": "Make the request fail. Is the message just 'Error' or 'Something went wrong', a raw technical message, or only a console log? Does it say what to do and keep what the person entered?",
+      "pt-BR": "Faça a requisição falhar. A mensagem é só 'Erro' ou 'Algo deu errado', uma mensagem técnica crua, ou apenas um log no console? Diz o que fazer e preserva o que a pessoa digitou?"
+    },
+    "fix": {
+      "en": "Show a human message plus an action (retry, fix the field, contact someone).",
+      "pt-BR": "Mostrar mensagem humana mais uma ação (tentar de novo, corrigir o campo, falar com alguém)."
+    },
+    "evidence": {
+      "en": "Screenshot of the provoked failure, or the error branch that is missing or swallowed.",
+      "pt-BR": "Captura da falha provocada, ou o ramo de erro que falta ou é engolido."
+    },
+    "sources": [
+      "nng-heuristics#9",
+      "norman-doet#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-4",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "'No access' is drawn like 'no data'",
+      "pt-BR": "'Sem acesso' desenhado igual a 'sem dados'"
+    },
+    "check": {
+      "en": "Open the screen with a user that lacks permission. Is the result the same empty state as when there is simply nothing to show?",
+      "pt-BR": "Abra a tela com um usuário sem permissão. O resultado é o mesmo estado vazio de quando simplesmente não há nada a mostrar?"
+    },
+    "fix": {
+      "en": "Give 'no access' its own state, driven by the same permission rule that blocks the data.",
+      "pt-BR": "Dar ao 'sem acesso' um estado próprio, vindo da mesma regra de permissão que bloqueia o dado."
+    },
+    "evidence": {
+      "en": "The two screenshots (no data vs no access) or the shared branch of code.",
+      "pt-BR": "As duas capturas (sem dados × sem acesso) ou o ramo de código compartilhado."
+    },
+    "sources": [
+      "nng-empty-states",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-5",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "Action gives no success feedback, or the button does not show it is working",
+      "pt-BR": "Ação sem retorno de sucesso, ou botão que não indica que está enviando"
+    },
+    "check": {
+      "en": "Perform the action. Does something say what changed, on which object, and what is next? While it runs, is the button disabled and showing progress? (UX-NORM-3 owns the missing guard in the handler.)",
+      "pt-BR": "Execute a ação. Algo diz o que mudou, em qual objeto e qual o próximo passo? Enquanto roda, o botão fica desabilitado e mostra progresso? (O UX-NORM-3 cobre a falta de guarda no handler.)"
+    },
+    "fix": {
+      "en": "Confirm what changed; disable the button and show an indicator while it is in flight.",
+      "pt-BR": "Confirmar o que mudou; desabilitar o botão e mostrar indicador enquanto a ação está em andamento."
+    },
+    "evidence": {
+      "en": "Screenshots before, during and after the action, and the button state during the request.",
+      "pt-BR": "Capturas antes, durante e depois da ação, e o estado do botão durante a requisição."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "norman-doet#1",
+      "material3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-6",
+    "lens": "L5",
+    "severity": "P2",
+    "title": {
+      "en": "A permanent healthy state is announced with a badge or colour",
+      "pt-BR": "Estado saudável permanente anunciado com selo ou cor"
+    },
+    "check": {
+      "en": "Look for badges, chips or coloured marks that say 'all fine' on every row or card. Does the screen make the exceptions harder to see because everything is highlighted?",
+      "pt-BR": "Procure selos, chips ou marcas coloridas que dizem 'tudo certo' em toda linha ou cartão. A tela dificulta ver as exceções porque tudo está destacado?"
+    },
+    "fix": {
+      "en": "Show only the deviation; let the healthy state be the quiet default.",
+      "pt-BR": "Mostrar só o desvio; deixar o estado saudável como o padrão discreto."
+    },
+    "evidence": {
+      "en": "Count of healthy marks versus deviations visible in the same view.",
+      "pt-BR": "Contagem de marcas saudáveis versus desvios visíveis na mesma visão."
+    },
+    "sources": [
+      "nng-heuristics#8",
+      "laws-of-ux#von-restorff-effect"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-7",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "Invented progress: a percentage the system does not measure",
+      "pt-BR": "Progresso inventado: percentual que o sistema não mede"
+    },
+    "check": {
+      "en": "Compare the progress shown with what the code knows. Is the percentage derived from a real count (items done / total), or is it a timer, a fake animation or a fixed step? Does it reach 100% before the work is done? Raise to P0 when the person decides based on it.",
+      "pt-BR": "Compare o progresso mostrado com o que o código sabe. O percentual vem de uma contagem real (itens feitos / total) ou é um temporizador, uma animação falsa ou um passo fixo? Chega a 100% antes de o trabalho acabar? Subir para P0 quando a pessoa decide com base nele."
+    },
+    "fix": {
+      "en": "Show a real count, or an honest indeterminate indicator plus elapsed time.",
+      "pt-BR": "Mostrar contagem real, ou um indicador indeterminado honesto mais o tempo decorrido."
+    },
+    "evidence": {
+      "en": "The value shown, its source in code (or the trace of values over time), and the moment it contradicts the real state.",
+      "pt-BR": "O valor mostrado, sua origem no código (ou o rastro de valores ao longo do tempo) e o momento em que contradiz o estado real."
+    },
+    "sources": [
+      "nng-progress-indicators",
+      "nng-response-times",
+      "norman-doet#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-8",
+    "lens": "L5",
+    "severity": "P0",
+    "title": {
+      "en": "Endless loading with no exit",
+      "pt-BR": "Carregamento eterno sem saída"
+    },
+    "check": {
+      "en": "Let a request hang or never answer. Does the spinner or skeleton run forever? Is there a timeout, a message and a way out (retry, cancel, go back)?",
+      "pt-BR": "Deixe uma requisição travar ou nunca responder. O spinner ou esqueleto gira para sempre? Há tempo limite, mensagem e saída (tentar de novo, cancelar, voltar)?"
+    },
+    "fix": {
+      "en": "Add a timeout with a message and a retry or cancel action.",
+      "pt-BR": "Incluir tempo limite com mensagem e ação de tentar de novo ou cancelar."
+    },
+    "evidence": {
+      "en": "Trace showing the loading state still on after the timeout window, with the request pending.",
+      "pt-BR": "Rastro mostrando o estado de carregando ainda ativo depois da janela de tempo limite, com a requisição pendente."
+    },
+    "sources": [
+      "nng-progress-indicators",
+      "nng-heuristics#1",
+      "nng-heuristics#3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-9",
+    "lens": "L5",
+    "severity": "P1",
+    "title": {
+      "en": "Partial, stale or interrupted state is not represented",
+      "pt-BR": "Estado parcial, obsoleto ou interrompido sem representação"
+    },
+    "check": {
+      "en": "Provoke a partial failure (some items ok, some not), an old cached result and an interrupted run. Does the screen say what is incomplete, how old the data is, or that the run stopped, instead of looking normal?",
+      "pt-BR": "Provoque uma falha parcial (alguns itens ok, outros não), um resultado antigo em cache e uma execução interrompida. A tela diz o que está incompleto, quão antigo é o dado, ou que a execução parou, em vez de parecer normal?"
+    },
+    "fix": {
+      "en": "Add the missing state and say what is incomplete and what to do about it.",
+      "pt-BR": "Incluir o estado que falta e dizer o que está incompleto e o que fazer a respeito."
+    },
+    "evidence": {
+      "en": "Screenshot of the provoked state, or the code branch where it is rendered like the complete one.",
+      "pt-BR": "Captura do estado provocado, ou o ramo de código em que ele é desenhado como o completo."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "norman-doet#1",
+      "nng-empty-states"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-EST-10",
+    "lens": "L5",
+    "severity": "P0",
+    "title": {
+      "en": "Success is shown for something that failed",
+      "pt-BR": "Sucesso exibido numa falha"
+    },
+    "check": {
+      "en": "Make the operation fail (reject the request, return a partial error). Does the screen still show a success message, a green state or an optimistic update that is never rolled back?",
+      "pt-BR": "Faça a operação falhar (rejeite a requisição, devolva erro parcial). A tela ainda mostra mensagem de sucesso, estado verde ou atualização otimista que nunca é desfeita?"
+    },
+    "fix": {
+      "en": "Tie the success message to the real result, and roll back or flag optimistic updates on failure.",
+      "pt-BR": "Ligar a mensagem de sucesso ao resultado real, e desfazer ou sinalizar atualizações otimistas na falha."
+    },
+    "evidence": {
+      "en": "The failed response and the success feedback shown for it.",
+      "pt-BR": "A resposta com falha e o retorno de sucesso mostrado para ela."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "nng-heuristics#9",
+      "norman-doet#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-IA-3",
+    "lens": "L6",
+    "severity": "P2",
+    "title": {
+      "en": "Link or tab label does not predict its destination, or two destinations share a name",
+      "pt-BR": "Rótulo de link ou aba não antecipa o destino, ou dois destinos têm o mesmo nome"
+    },
+    "check": {
+      "en": "List all link, tab and menu labels in one view. For each, would a newcomer guess where it leads? Are there duplicates pointing to different places?",
+      "pt-BR": "Liste os rótulos de links, abas e menus de uma visão. Para cada um, um recém-chegado adivinharia aonde leva? Há duplicados apontando para lugares diferentes?"
+    },
+    "fix": {
+      "en": "Use a name that promises the content; make duplicates distinct.",
+      "pt-BR": "Usar um nome que promete o conteúdo; diferenciar os duplicados."
+    },
+    "evidence": {
+      "en": "The two labels (or the vague one) and their destinations.",
+      "pt-BR": "Os dois rótulos (ou o vago) e seus destinos."
+    },
+    "sources": [
+      "nng-information-scent",
+      "nng-heuristics#4"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-7",
+    "lens": "L6",
+    "severity": "P2",
+    "title": {
+      "en": "Submit button has a vague verb, or there are two primary buttons",
+      "pt-BR": "Botão de envio com verbo vago, ou dois botões primários"
+    },
+    "check": {
+      "en": "Read the button labels. Do they say verb + object ('Save rule'), or are they 'OK' or 'Submit'? Is there exactly one primary action?",
+      "pt-BR": "Leia os rótulos dos botões. Dizem verbo + objeto ('Salvar regra') ou são 'OK' e 'Enviar'? Há exatamente uma ação primária?"
+    },
+    "fix": {
+      "en": "Use verb + object and keep one primary button.",
+      "pt-BR": "Usar verbo + objeto e manter um único botão primário."
+    },
+    "evidence": {
+      "en": "The button text literal and the count of primary buttons in the form.",
+      "pt-BR": "O texto literal do botão e a contagem de botões primários no formulário."
+    },
+    "sources": [
+      "nng-heuristics#2",
+      "wroblewski-web-form-design#primary-and-secondary-actions",
+      "krug-dont-make-me-think#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-COPY-1",
+    "lens": "L6",
+    "severity": "P0",
+    "title": {
+      "en": "Technical identifier shown as screen text",
+      "pt-BR": "Identificador técnico exibido como texto de tela"
+    },
+    "check": {
+      "en": "Read every visible string: slugs, enum values, camelCase or snake_case field names, UUIDs, status codes or database error codes. Does the person see the system's vocabulary instead of their own?",
+      "pt-BR": "Leia cada texto visível: slugs, valores de enum, nomes de campo em camelCase ou snake_case, UUIDs, códigos de status ou de erro do banco. A pessoa vê o vocabulário do sistema em vez do dela?"
+    },
+    "fix": {
+      "en": "Map to a human label; keep the technical form for a tooltip or detail view. Default severity P0 reflects the risk of a business error and can be lowered by the profile.",
+      "pt-BR": "Mapear para um rótulo humano; deixar a forma técnica para tooltip ou detalhe. A severidade padrão P0 reflete o risco de erro de negócio e pode ser rebaixada pelo perfil."
+    },
+    "evidence": {
+      "en": "The literal string on screen and the field it came from.",
+      "pt-BR": "O texto literal na tela e o campo de onde veio."
+    },
+    "sources": [
+      "nng-heuristics#2",
+      "krug-dont-make-me-think#5",
+      "govuk-service-manual#writing-ui"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-COPY-2",
+    "lens": "L6",
+    "severity": "P1",
+    "title": {
+      "en": "Engineering jargon or internal acronym with no explanation",
+      "pt-BR": "Jargão de engenharia ou sigla interna sem explicação"
+    },
+    "check": {
+      "en": "Read labels and messages as the business user would. Are there terms like 'payload', 'job failed' or 'sync pending' that name the machinery instead of the person's work?",
+      "pt-BR": "Leia rótulos e mensagens como a pessoa do negócio leria. Há termos como 'payload', 'job falhou' ou 'sync pendente' que nomeiam a máquina em vez do trabalho dela?"
+    },
+    "fix": {
+      "en": "Use the term the business uses for the same thing.",
+      "pt-BR": "Usar o termo que o negócio usa para a mesma coisa."
+    },
+    "evidence": {
+      "en": "The literal term and the business word that should replace it.",
+      "pt-BR": "O termo literal e a palavra do negócio que deveria substituí-lo."
+    },
+    "sources": [
+      "nng-heuristics#2",
+      "govuk-service-manual#writing-ui"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-COPY-3",
+    "lens": "L6",
+    "severity": "P1",
+    "title": {
+      "en": "One concept has different names, or a button's verb changes between steps",
+      "pt-BR": "Mesmo conceito com nomes diferentes, ou o verbo do botão muda entre passos"
+    },
+    "check": {
+      "en": "List the names used for each concept across the journey. Is the same thing called two ways? Does the verb on the action button change from step to step?",
+      "pt-BR": "Liste os nomes usados para cada conceito na jornada. A mesma coisa recebe dois nomes? O verbo do botão de ação muda de um passo para o outro?"
+    },
+    "fix": {
+      "en": "Keep one term per concept, as in a small glossary.",
+      "pt-BR": "Manter um termo por conceito, como num pequeno glossário."
+    },
+    "evidence": {
+      "en": "The two names (or two verbs) and where each appears.",
+      "pt-BR": "Os dois nomes (ou dois verbos) e onde cada um aparece."
+    },
+    "sources": [
+      "nng-heuristics#4",
+      "krug-dont-make-me-think#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-COPY-4",
+    "lens": "L6",
+    "severity": "P2",
+    "title": {
+      "en": "Number, date or currency not in the interface language's format, or without a unit",
+      "pt-BR": "Número, data ou moeda fora do formato do idioma da interface, ou sem unidade"
+    },
+    "check": {
+      "en": "Check numbers, dates and money against the locale (separators, order, symbol). Does each number carry its unit?",
+      "pt-BR": "Confira números, datas e moeda com o idioma da interface (separadores, ordem, símbolo). Cada número traz sua unidade?"
+    },
+    "fix": {
+      "en": "Use the locale formatter and place the unit next to the number.",
+      "pt-BR": "Usar o formatador do idioma e colocar a unidade junto do número."
+    },
+    "evidence": {
+      "en": "The literal value shown and the expected format.",
+      "pt-BR": "O valor literal exibido e o formato esperado."
+    },
+    "sources": [
+      "nng-heuristics#2",
+      "laws-of-ux#postels-law"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-COPY-5",
+    "lens": "L6",
+    "severity": "P2",
+    "title": {
+      "en": "Long instruction where one sentence would do, or a badge where a sentence fits",
+      "pt-BR": "Instrução longa onde uma frase basta, ou selo onde cabe uma frase"
+    },
+    "check": {
+      "en": "Find instruction blocks nobody will read and status badges ('ATTENTION') that could say more in a sentence ('Due in 3 days').",
+      "pt-BR": "Encontre blocos de instrução que ninguém lerá e selos de status ('ATENÇÃO') que diriam mais em uma frase ('Vence em 3 dias')."
+    },
+    "fix": {
+      "en": "Cut the words; replace the badge with a sentence.",
+      "pt-BR": "Cortar as palavras; trocar o selo por uma frase."
+    },
+    "evidence": {
+      "en": "The literal text and its length in words, with the shorter version proposed.",
+      "pt-BR": "O texto literal e seu tamanho em palavras, com a versão mais curta proposta."
+    },
+    "sources": [
+      "krug-dont-make-me-think#5",
+      "govuk-service-manual#writing-ui"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-3",
+    "lens": "L7",
+    "severity": "P0",
+    "title": {
+      "en": "Form field has no associated label",
+      "pt-BR": "Campo de formulário sem rótulo associado"
+    },
+    "check": {
+      "en": "For every input, is there a programmatically associated visible label (for/id or wrapping)? A placeholder or a lone icon is not a label. Run the accessibility tree and check each control's accessible name.",
+      "pt-BR": "Para cada entrada, há rótulo visível associado por código (for/id ou aninhamento)? Placeholder ou ícone isolado não é rótulo. Rode a árvore de acessibilidade e confira o nome acessível de cada controle."
+    },
+    "fix": {
+      "en": "Add a visible label tied to the control, or use the design system's field component.",
+      "pt-BR": "Incluir rótulo visível ligado ao controle, ou usar o componente de campo do design system."
+    },
+    "evidence": {
+      "en": "The control markup or axe result, and the accessible name that comes back empty.",
+      "pt-BR": "A marcação do controle ou o resultado do axe, e o nome acessível que volta vazio."
+    },
+    "wcag": "1.3.1",
+    "sources": [
+      "wcag22#1.3.1",
+      "wcag22#3.3.2",
+      "wcag22#4.1.2",
+      "govuk-design-system#text-input"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-5",
+    "lens": "L7",
+    "severity": "P1",
+    "title": {
+      "en": "Required or optional is not indicated, or indicated only by colour",
+      "pt-BR": "Obrigatório ou opcional não indicado, ou indicado só por cor"
+    },
+    "check": {
+      "en": "Look at every field: can a person tell required from optional without relying on colour? Is the convention explicit in text?",
+      "pt-BR": "Olhe cada campo: dá para distinguir obrigatório de opcional sem depender de cor? A convenção está explícita em texto?"
+    },
+    "fix": {
+      "en": "Mark the minority case in text ('optional' or 'required').",
+      "pt-BR": "Marcar em texto o caso minoritário ('opcional' ou 'obrigatório')."
+    },
+    "evidence": {
+      "en": "The field and how the requirement is signalled (colour only, asterisk without legend, nothing).",
+      "pt-BR": "O campo e como a exigência é sinalizada (só cor, asterisco sem legenda, nada)."
+    },
+    "wcag": "3.3.2",
+    "sources": [
+      "wcag22#3.3.2",
+      "wcag22#1.4.1",
+      "wroblewski-web-form-design#labels"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FORM-6",
+    "lens": "L7",
+    "severity": "P1",
+    "title": {
+      "en": "Asks again for a value already given or known",
+      "pt-BR": "Pede de novo um valor já informado ou conhecido"
+    },
+    "check": {
+      "en": "Walk a multi-step journey. Is any value requested a second time that was already entered in the same journey?",
+      "pt-BR": "Percorra uma jornada de vários passos. Algum valor é pedido uma segunda vez depois de já informado na mesma jornada?"
+    },
+    "fix": {
+      "en": "Prefill from the earlier step, or offer it as a selectable option.",
+      "pt-BR": "Preencher a partir do passo anterior, ou oferecê-lo como opção selecionável."
+    },
+    "evidence": {
+      "en": "The two steps and the field that appears in both.",
+      "pt-BR": "Os dois passos e o campo que aparece em ambos."
+    },
+    "wcag": "3.3.7",
+    "sources": [
+      "wcag22#3.3.7",
+      "wcag22-new"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-1",
+    "lens": "L7",
+    "severity": "P0",
+    "title": {
+      "en": "Control without an accessible name",
+      "pt-BR": "Controle sem nome acessível"
+    },
+    "check": {
+      "en": "Run the accessibility tree: icon-only buttons without a label, 'here' links, informative images without alternative text. Does each control expose a name that says its action?",
+      "pt-BR": "Rode a árvore de acessibilidade: botões só com ícone sem rótulo, links 'aqui', imagens informativas sem texto alternativo. Cada controle expõe um nome que diz a ação?"
+    },
+    "fix": {
+      "en": "Give a name that says the action ('Delete order 1042').",
+      "pt-BR": "Dar um nome que diz a ação ('Excluir pedido 1042')."
+    },
+    "evidence": {
+      "en": "axe result or accessible-name output for the control, and its markup.",
+      "pt-BR": "Resultado do axe ou nome acessível do controle, e sua marcação."
+    },
+    "wcag": "4.1.2",
+    "sources": [
+      "wcag22#1.1.1",
+      "wcag22#4.1.2",
+      "wai-aria-apg"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-2",
+    "lens": "L7",
+    "severity": "P0",
+    "title": {
+      "en": "Text contrast below the AA threshold",
+      "pt-BR": "Contraste de texto abaixo do limiar AA"
+    },
+    "check": {
+      "en": "For each theme, compute the contrast ratio between every text colour and the colour behind it. Anything under 4.5:1 fails for regular text, and under 3:1 for large text. Report the ratio, both colours and the element.",
+      "pt-BR": "Em cada tema, calcule a razão de contraste entre cada cor de texto e a cor que está atrás dela. Abaixo de 4,5:1 reprova no texto comum, e abaixo de 3:1 no texto grande. Informe a razão, as duas cores e o elemento."
+    },
+    "fix": {
+      "en": "Use a text token that meets AA in both themes.",
+      "pt-BR": "Usar um token de texto que atenda o AA nos dois temas."
+    },
+    "evidence": {
+      "en": "Measured ratio (number), the two colours and the theme, for the element.",
+      "pt-BR": "Razão medida (número), as duas cores e o tema, para o elemento."
+    },
+    "wcag": "1.4.3",
+    "sources": [
+      "wcag22#1.4.3",
+      "wcag22-understanding"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-3",
+    "lens": "L7",
+    "severity": "P1",
+    "title": {
+      "en": "Colour is the only way to convey a state or series",
+      "pt-BR": "Cor é o único meio de transmitir estado ou série"
+    },
+    "check": {
+      "en": "View the screen in greyscale or with a colour-blindness simulation. Can status, errors and chart series still be told apart?",
+      "pt-BR": "Veja a tela em escala de cinza ou com simulação de daltonismo. Ainda se distinguem status, erros e séries do gráfico?"
+    },
+    "fix": {
+      "en": "Add text, an icon or a pattern, so one encoding reads without colour.",
+      "pt-BR": "Somar texto, ícone ou padrão, de modo que uma codificação seja legível sem cor."
+    },
+    "evidence": {
+      "en": "The two renderings (normal and greyscale) of the element.",
+      "pt-BR": "As duas renderizações (normal e em cinza) do elemento."
+    },
+    "wcag": "1.4.1",
+    "sources": [
+      "wcag22#1.4.1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-4",
+    "lens": "L7",
+    "severity": "P0",
+    "title": {
+      "en": "Clickable element not operable by keyboard, or no visible focus",
+      "pt-BR": "Elemento clicável não operável por teclado, ou sem foco visível"
+    },
+    "check": {
+      "en": "Tab through the screen. Can every clickable thing be reached and activated with the keyboard? Is there always a visible focus indicator (not removed without a substitute)?",
+      "pt-BR": "Navegue com Tab. Tudo que é clicável é alcançado e ativado pelo teclado? Há sempre indicador de foco visível (não removido sem substituto)?"
+    },
+    "fix": {
+      "en": "Use a real button or link element and the design system's focus ring.",
+      "pt-BR": "Usar elemento de botão ou link de verdade e o anel de foco do design system."
+    },
+    "evidence": {
+      "en": "The element's markup, and the Tab trace showing it skipped or with no focus style.",
+      "pt-BR": "A marcação do elemento e o rastro de Tab mostrando que ele foi pulado ou sem estilo de foco."
+    },
+    "wcag": "2.1.1",
+    "sources": [
+      "wcag22#2.1.1",
+      "wcag22#2.4.7",
+      "wai-aria-apg"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-5",
+    "lens": "L7",
+    "severity": "P1",
+    "title": {
+      "en": "Click target smaller than 24 x 24 px, or drag with no alternative",
+      "pt-BR": "Alvo de clique menor que 24 x 24 px, ou arrastar sem alternativa"
+    },
+    "check": {
+      "en": "Measure the size of each target (and spacing to neighbours). Below 24 CSS px without enough spacing is a failure. Is every drag action also doable with clicks?",
+      "pt-BR": "Meça o tamanho de cada alvo (e o espaço até os vizinhos). Abaixo de 24 px CSS sem espaçamento suficiente é falha. Toda ação de arrastar também se faz por cliques?"
+    },
+    "fix": {
+      "en": "Enlarge the hit area; add a click alternative to dragging.",
+      "pt-BR": "Aumentar a área de clique; incluir alternativa por clique ao arrastar."
+    },
+    "evidence": {
+      "en": "Measured width x height in px and the spacing to the nearest target.",
+      "pt-BR": "Largura x altura medidas em px e o espaço até o alvo mais próximo."
+    },
+    "wcag": "2.5.8",
+    "sources": [
+      "wcag22#2.5.8",
+      "wcag22#2.5.7",
+      "wcag22-new"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-6",
+    "lens": "L7",
+    "severity": "P1",
+    "title": {
+      "en": "Data table without header cells, or modal that does not trap focus or close with Esc",
+      "pt-BR": "Tabela de dados sem células de cabeçalho, ou modal que não prende foco nem fecha com Esc"
+    },
+    "check": {
+      "en": "Check that data tables use header cells with scope and a caption or name. Open each modal: does focus stay inside, return on close, and does Esc close it?",
+      "pt-BR": "Confira que tabelas de dados usam células de cabeçalho com escopo e legenda ou nome. Abra cada modal: o foco fica dentro, volta ao fechar, e o Esc fecha?"
+    },
+    "fix": {
+      "en": "Use the design system's table and dialog components.",
+      "pt-BR": "Usar os componentes de tabela e diálogo do design system."
+    },
+    "evidence": {
+      "en": "Table markup lacking header cells, or the focus trace out of the modal.",
+      "pt-BR": "Marcação da tabela sem células de cabeçalho, ou o rastro de foco saindo do modal."
+    },
+    "wcag": "1.3.1",
+    "sources": [
+      "wcag22#1.3.1",
+      "wcag22#2.1.2",
+      "wai-aria-apg"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-7",
+    "lens": "L7",
+    "severity": "P2",
+    "title": {
+      "en": "Essential animation ignores the reduced-motion preference",
+      "pt-BR": "Animação essencial ignora a preferência por menos movimento"
+    },
+    "check": {
+      "en": "Turn on the system 'reduce motion' setting. Do transitions and animations get reduced or removed?",
+      "pt-BR": "Ligue a configuração 'reduzir movimento' do sistema. Transições e animações são reduzidas ou removidas?"
+    },
+    "fix": {
+      "en": "Honour the preference: shorten or remove the animation under it.",
+      "pt-BR": "Respeitar a preferência: encurtar ou remover a animação sob ela."
+    },
+    "evidence": {
+      "en": "The animation and its stylesheet with no reduced-motion branch.",
+      "pt-BR": "A animação e sua folha de estilo sem ramo para movimento reduzido."
+    },
+    "sources": [
+      "wcag22#2.3.3"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-8",
+    "lens": "L7",
+    "severity": "P1",
+    "title": {
+      "en": "Help mechanism appears in a different relative position across screens",
+      "pt-BR": "Mecanismo de ajuda aparece em posição relativa diferente entre telas"
+    },
+    "check": {
+      "en": "Needs two or more screens of the same flow or shell (with one screen, write a note, not a finding). Compare where the help link, contact or chat is rendered in each: header on one, footer or opposite side on another, or present in some and absent in others without reason.",
+      "pt-BR": "Exige duas ou mais telas do mesmo fluxo ou layout (com uma só tela, registre nota, não achado). Compare onde o link de ajuda, contato ou chat é renderizado em cada uma: cabeçalho numa, rodapé ou lado oposto em outra, ou presente em umas e ausente em outras sem motivo."
+    },
+    "fix": {
+      "en": "Render help from a single component in the shared layout, in the same place on every screen.",
+      "pt-BR": "Renderizar a ajuda por um único componente no layout compartilhado, no mesmo lugar em todas as telas."
+    },
+    "evidence": {
+      "en": "Locations of the help mechanism on at least two screens (file:line or position).",
+      "pt-BR": "Posições do mecanismo de ajuda em pelo menos duas telas (arquivo:linha ou posição)."
+    },
+    "wcag": "3.2.6",
+    "sources": [
+      "wcag22#3.2.6",
+      "wcag22-new"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-HIER-3",
+    "lens": "L8",
+    "severity": "P2",
+    "title": {
+      "en": "The same fact is encoded in colour, icon and text at once, or everything is highlighted",
+      "pt-BR": "O mesmo fato codificado em cor, ícone e texto ao mesmo tempo, ou destaque em tudo"
+    },
+    "check": {
+      "en": "Pick a fact (a status, a deviation) and count the channels that carry it. More than one redundant channel, or emphasis on most elements, dilutes the signal.",
+      "pt-BR": "Escolha um fato (um status, um desvio) e conte os canais que o carregam. Mais de um canal redundante, ou ênfase na maioria dos elementos, dilui o sinal."
+    },
+    "fix": {
+      "en": "One encoding per fact; reserve emphasis for the deviation.",
+      "pt-BR": "Uma codificação por fato; reservar a ênfase para o desvio."
+    },
+    "evidence": {
+      "en": "The fact, the number of channels encoding it, and the share of highlighted elements.",
+      "pt-BR": "O fato, o número de canais que o codificam e a proporção de elementos destacados."
+    },
+    "sources": [
+      "refactoring-ui#hierarchy",
+      "laws-of-ux#von-restorff-effect"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-1",
+    "lens": "L8",
+    "severity": "P1",
+    "title": {
+      "en": "KPI or total with no reference and no good direction",
+      "pt-BR": "KPI ou total sem referência e sem direção boa"
+    },
+    "check": {
+      "en": "For each KPI, is there a comparison (target, previous period, limit, trend) and is it clear whether up is good or bad?",
+      "pt-BR": "Para cada KPI, há comparação (meta, período anterior, limite, tendência) e fica claro se subir é bom ou ruim?"
+    },
+    "fix": {
+      "en": "Add the comparison and the direction.",
+      "pt-BR": "Somar a comparação e a direção."
+    },
+    "evidence": {
+      "en": "The KPI literal and the missing reference.",
+      "pt-BR": "O KPI literal e a referência que falta."
+    },
+    "sources": [
+      "shneiderman-mantra",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-2",
+    "lens": "L8",
+    "severity": "P1",
+    "title": {
+      "en": "Chart form does not fit the question",
+      "pt-BR": "Forma do gráfico não serve à pergunta"
+    },
+    "check": {
+      "en": "Check chart type against the question: a pie with more than about five slices, 3D, a dual axis, or a bar that does not start at zero misleads.",
+      "pt-BR": "Confira o tipo de gráfico contra a pergunta: pizza com mais de umas cinco fatias, 3D, eixo duplo ou barra que não começa no zero induzem a erro."
+    },
+    "fix": {
+      "en": "Switch to the right form (ordered bars, a line).",
+      "pt-BR": "Trocar pela forma certa (barras ordenadas, linha)."
+    },
+    "evidence": {
+      "en": "Chart type, number of slices/series and the axis origin.",
+      "pt-BR": "Tipo do gráfico, número de fatias ou séries e a origem do eixo."
+    },
+    "sources": [
+      "shneiderman-mantra",
+      "nng-heuristics#8"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-3",
+    "lens": "L8",
+    "severity": "P1",
+    "title": {
+      "en": "Dashboard has no verdict and no highlighted deviation",
+      "pt-BR": "Painel sem veredito e sem desvio em destaque"
+    },
+    "check": {
+      "en": "Is there a top-line answer (ok / not ok / where)? Or many numbers with the same weight and none says whether things are fine?",
+      "pt-BR": "Há uma resposta de topo (ok / não ok / onde)? Ou muitos números com o mesmo peso e nenhum diz se está tudo bem?"
+    },
+    "fix": {
+      "en": "Put the verdict on top; highlight only the deviation.",
+      "pt-BR": "Colocar o veredito no topo; destacar só o desvio."
+    },
+    "evidence": {
+      "en": "Number of equal-weight figures in the first view and whether any verdict is present.",
+      "pt-BR": "Número de valores com o mesmo peso na primeira visão e se existe algum veredito."
+    },
+    "sources": [
+      "shneiderman-mantra",
+      "laws-of-ux#millers-law",
+      "refactoring-ui#hierarchy"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-4",
+    "lens": "L8",
+    "severity": "P2",
+    "title": {
+      "en": "Table numbers left-aligned, decimals vary, or no unit",
+      "pt-BR": "Números de tabela alinhados à esquerda, casas decimais variáveis, ou sem unidade"
+    },
+    "check": {
+      "en": "Check numeric columns for right alignment, fixed decimals, tabular figures and a unit.",
+      "pt-BR": "Confira nas colunas numéricas o alinhamento à direita, casas fixas, algarismos tabulares e a unidade."
+    },
+    "fix": {
+      "en": "Right-align, fix decimals, use tabular figures, show the unit.",
+      "pt-BR": "Alinhar à direita, fixar casas, usar algarismos tabulares, mostrar a unidade."
+    },
+    "evidence": {
+      "en": "The column and the alignment/decimals observed.",
+      "pt-BR": "A coluna e o alinhamento ou casas observados."
+    },
+    "sources": [
+      "govuk-design-system#table",
+      "refactoring-ui#hierarchy"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-5",
+    "lens": "L8",
+    "severity": "P2",
+    "title": {
+      "en": "No indication of when the data was updated although the decision depends on it",
+      "pt-BR": "Sem indicação de atualização do dado embora a decisão dependa disso"
+    },
+    "check": {
+      "en": "Does the screen say how fresh the data is when the decision depends on freshness ('updated at 14:05')?",
+      "pt-BR": "A tela diz quão recente é o dado quando a decisão depende disso ('atualizado às 14h05')?"
+    },
+    "fix": {
+      "en": "Show 'updated at ...' near the number.",
+      "pt-BR": "Mostrar 'atualizado em ...' perto do número."
+    },
+    "evidence": {
+      "en": "The screen, and the absence of a timestamp next to the figure.",
+      "pt-BR": "A tela e a ausência de data e hora junto do valor."
+    },
+    "sources": [
+      "shneiderman-mantra",
+      "nng-heuristics#1"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-6",
+    "lens": "L8",
+    "severity": "P1",
+    "title": {
+      "en": "A number from an old filter or cut is shown next to the new one",
+      "pt-BR": "Número de um recorte ou filtro antigo exibido junto do novo"
+    },
+    "check": {
+      "en": "Change a filter or period and watch every figure on the screen. Does any number still reflect the previous cut (stale KPI, cached total, a card that did not refetch) while others show the new one? Raise to P0 when a decision depends on it.",
+      "pt-BR": "Troque um filtro ou período e observe todos os valores da tela. Algum número ainda reflete o recorte anterior (KPI obsoleto, total em cache, cartão que não rebuscou) enquanto outros mostram o novo? Subir para P0 quando uma decisão depende dele."
+    },
+    "fix": {
+      "en": "Refetch every figure with the cut, or mark the ones that are not recalculated.",
+      "pt-BR": "Rebuscar todos os valores com o recorte, ou marcar os que não são recalculados."
+    },
+    "evidence": {
+      "en": "Two values on screen with the cut each one reflects, and the filter state at that moment.",
+      "pt-BR": "Dois valores na tela com o recorte que cada um reflete e o estado do filtro naquele momento."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "shneiderman-mantra"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-DADOS-7",
+    "lens": "L8",
+    "severity": "P1",
+    "title": {
+      "en": "Total does not match the detail, or a partial total is shown as complete",
+      "pt-BR": "Total não bate com o detalhe, ou total parcial exibido como completo"
+    },
+    "check": {
+      "en": "Sum the visible rows or open the detail behind a figure. Does it match? Is a total computed over only one page, a truncated result or a timed-out query shown as if it were the whole?",
+      "pt-BR": "Some as linhas visíveis ou abra o detalhe por trás do valor. Bate? Um total calculado só sobre uma página, um resultado truncado ou uma consulta que estourou o tempo aparece como se fosse o todo?"
+    },
+    "fix": {
+      "en": "Compute totals over the full set, or label the total as partial and say why.",
+      "pt-BR": "Calcular totais sobre o conjunto completo, ou rotular o total como parcial e dizer por quê."
+    },
+    "evidence": {
+      "en": "The displayed value, the value recomputed from the detail, and the steps to reproduce.",
+      "pt-BR": "O valor exibido, o valor recalculado a partir do detalhe e os passos para reproduzir."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "shneiderman-mantra"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-FLUXO-8",
+    "lens": "L4",
+    "severity": "P1",
+    "title": {
+      "en": "Control disabled with no visible reason, or locked outside the context where the operation is under way",
+      "pt-BR": "Controle desabilitado sem motivo visível, ou bloqueado fora do contexto em que a operação está de fato em curso"
+    },
+    "check": {
+      "en": "For each disabled control, is the reason visible next to it? Is the lock tied to the screen, tab or step where the operation is actually running, or does a background operation also disable controls elsewhere where it is irrelevant?",
+      "pt-BR": "Para cada controle desabilitado, o motivo está visível ao lado? O bloqueio está preso à tela, aba ou etapa em que a operação de fato roda, ou uma operação em segundo plano desabilita também controles de outros lugares onde ela é irrelevante?"
+    },
+    "fix": {
+      "en": "Scope the lock to the context of the running operation and show a progress or reason message where the control is disabled.",
+      "pt-BR": "Limitar o bloqueio ao contexto da operação em curso e mostrar indicador de progresso ou o motivo onde o controle está desabilitado."
+    },
+    "evidence": {
+      "en": "The disabled control, the condition that disables it and the place where the operation really runs, plus what the person sees next to the control.",
+      "pt-BR": "O controle desabilitado, a condição que o desabilita e o lugar onde a operação realmente roda, mais o que a pessoa vê ao lado do controle."
+    },
+    "sources": [
+      "nng-heuristics#1",
+      "nng-heuristics#5"
+    ],
+    "since": "0.1.0"
+  },
+  {
+    "id": "UX-A11Y-9",
+    "lens": "L7",
+    "severity": "P2",
+    "title": {
+      "en": "Needed information available only on hover or via the title attribute",
+      "pt-BR": "Informação necessária disponível só por hover ou pelo atributo title"
+    },
+    "check": {
+      "en": "Is any explanation, definition or value needed to use the screen exposed only by mouse hover or a native title tooltip, with no keyboard focus path and no touch equivalent?",
+      "pt-BR": "Alguma explicação, definição ou valor necessário para usar a tela aparece só por hover do mouse ou por tooltip nativo de title, sem caminho por foco de teclado nem equivalente por toque?"
+    },
+    "fix": {
+      "en": "Expose it on focus and tap as well (a real disclosure or tooltip pattern), or put it as visible text; give the trigger an accessible name.",
+      "pt-BR": "Expor também por foco e toque (padrão real de disclosure ou tooltip), ou colocar como texto visível; dar nome acessível ao gatilho."
+    },
+    "evidence": {
+      "en": "The markup carrying the information (title attribute or hover handler) and the absence of a focus or touch path.",
+      "pt-BR": "A marcação que carrega a informação (atributo title ou handler de hover) e a ausência de caminho por foco ou toque."
+    },
+    "wcag": "1.4.13",
+    "sources": [
+      "wcag22#1.4.13",
+      "wcag22#2.1.1"
+    ],
+    "since": "0.1.0"
+  }
+]

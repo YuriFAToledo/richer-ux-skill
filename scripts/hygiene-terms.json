@@ -1,0 +1,36 @@
+{
+  "_comment": "Generic hygiene patterns for the public repo (no names). A private list of project-specific names can be merged with --terms <file> or RICHER_UX_HYGIENE_TERMS. A term is a literal string unless regex=true; word=true matches whole words; ci=true ignores case.",
+  "terms": [
+    {
+      "term": "One[D]rive",
+      "regex": true,
+      "ci": true,
+      "name": "cloud-sync-folder"
+    },
+    {
+      "term": "[A-Za-z]:[\\/]+Users[\\/]",
+      "regex": true,
+      "name": "windows-user-path"
+    },
+    {
+      "term": "/home/[a-z][a-z0-9_-]*/",
+      "regex": true,
+      "name": "home-path"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "CNPJ",
+      "regex": "\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}"
+    },
+    {
+      "name": "e-mail",
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}",
+      "allow": "noreply|@example\\.(com|org|net)$|@users\\.noreply\\."
+    },
+    {
+      "name": "token",
+      "regex": "gh[opsu]_[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{10,}|AKIA[0-9A-Z]{16}"
+    }
+  ]
+}

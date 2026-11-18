@@ -1,0 +1,13 @@
+{
+  "name": "richer-ux-skill",
+  "description": "Marketplace of the Richer-UX-skill plugin: UX and user-journey review for Claude Code.",
+  "owner": { "name": "Kavex" },
+  "plugins": [
+    {
+      "name": "richer-ux-skill",
+      "source": "./",
+      "description": "Understand the audience, write testable UX acceptance criteria, review the real app with independent lenses and synthetic users, and sustain it over time: /ux-journey, /ux-review, /ux-sustain.",
+      "category": "design"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+SPDX-License-Identifier: CC-BY-4.0
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Kavex
+
+Scope. The following content is licensed under the Creative Commons
+Attribution 4.0 International License:
+
+  - catalog/
+  - docs/
+  - examples/
+  - README.md and README.pt-BR.md
+  - CHANGELOG.md
+  - evals/README.md and evals/README.pt-BR.md
+  - evals/gabarito.json
+  - sim/playwright/README.md
+
+You are free to share and adapt this material for any purpose, even
+commercially, as long as you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+Full legal text:        https://creativecommons.org/licenses/by/4.0/legalcode
+
+Everything else is covered by the MIT license in the LICENSE file
+(SPDX-License-Identifier: MIT): code (scripts/, evals/*.mjs, evals/fixtures/,
+sim/, tests/, evals/cases/), agent and skill prompts (agents/, skills/, commands/), schemas/,
+profiles/ and the plugin manifests under .claude-plugin/.

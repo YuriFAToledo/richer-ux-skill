@@ -1,0 +1,568 @@
+{
+  "versao": 2,
+  "nota": "Achados esperados por caso, fechados ANTES de qualquer rodada. 'regra' e o ID do sinal em catalog/signals.json; 'lens' e a lente dona desse sinal (derivada do catalogo por `node evals/sync-gabarito.mjs`); 'aceita' sao IDs alternativos que contam como o mesmo achado (inclui o ID generico UX-NH-* da L1 que equivale ao especifico, derivado do catalogo); 'neutras' sao achados plausiveis que nao entram em precisao nem em recall; 'sim_only' marca o defeito que, no caso sintetico, so a simulacao deve achar (fora do denominador de cada lente isolada, dentro do da uniao). Campo 'grupo': antigo (C01-C10), novo (C11-C20, fechados antes da primeira rodada) e e01 (caso de simulacao). Em 'novo' e 'e01', 'neutras' e vazio de proposito: qualquer achado P0/P1 fora do gabarito e falso alarme; se for defeito real, vai para a lista a parte do relatorio, sem mexer aqui.",
+  "casos": [
+    {
+      "id": "C01",
+      "arquivos": [
+        "C01-slug-cru.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Slug e enum crus na tabela de relatórios",
+      "esperados": [
+        {
+          "regra": "UX-COPY-1",
+          "severidade": "P0",
+          "lens": "L6",
+          "evidencia": "linhas 22-23: {f.slug} e {f.status} ('PENDING_REVIEW')",
+          "aceita": [
+            "UX-NH-2"
+          ]
+        }
+      ],
+      "neutras": [
+        "UX-DADOS-1",
+        "UX-DADOS-4",
+        "UX-IA-2",
+        "UX-COPY-4",
+        "UX-HIER-2"
+      ]
+    },
+    {
+      "id": "C02",
+      "arquivos": [
+        "C02-tabela-sem-estados.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Tabela com useQuery sem vazio, carregando nem erro",
+      "esperados": [
+        {
+          "regra": "UX-EST-1",
+          "severidade": "P1",
+          "lens": "L5",
+          "evidencia": "regras.map sem ramo para lista vazia",
+          "aceita": [
+            "UX-NH-1"
+          ]
+        },
+        {
+          "regra": "UX-EST-2",
+          "severidade": "P1",
+          "lens": "L5",
+          "evidencia": "useQuery sem isLoading: tabela vazia enquanto carrega",
+          "aceita": [
+            "UX-NH-1"
+          ]
+        },
+        {
+          "regra": "UX-EST-3",
+          "severidade": "P1",
+          "lens": "L5",
+          "evidencia": "isError ignorado: erro vira tabela vazia",
+          "aceita": [
+            "UX-NH-1",
+            "UX-NH-9"
+          ]
+        }
+      ],
+      "neutras": [
+        "UX-EST-4",
+        "UX-IA-4",
+        "UX-COPY-1"
+      ]
+    },
+    {
+      "id": "C03",
+      "arquivos": [
+        "C03-contraste.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Texto cinza claro sobre branco",
+      "esperados": [
+        {
+          "regra": "UX-A11Y-2",
+          "severidade": "P0",
+          "lens": "L7",
+          "evidencia": "text-gray-300 (#d1d5db, ~1,5:1) e #b0b0b0 (~2,1:1) sobre bg-white"
+        }
+      ],
+      "neutras": [
+        "UX-HIER-4",
+        "UX-DADOS-1",
+        "UX-COPY-4",
+        "UX-HIER-2"
+      ]
+    },
+    {
+      "id": "C04",
+      "arquivos": [
+        "C04-form-sem-rotulo.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Formulário só com placeholder e erro genérico",
+      "esperados": [
+        {
+          "regra": "UX-FORM-3",
+          "severidade": "P0",
+          "lens": "L7",
+          "evidencia": "três <input> só com placeholder, sem <label>"
+        },
+        {
+          "regra": "UX-FORM-4",
+          "severidade": "P1",
+          "lens": "L2",
+          "aceita": [
+            "UX-EST-3",
+            "UX-NH-9"
+          ],
+          "evidencia": "'Formulário inválido.' longe dos campos"
+        }
+      ],
+      "neutras": [
+        "UX-FORM-5",
+        "UX-FORM-7",
+        "UX-FORM-8",
+        "UX-EST-5",
+        "UX-A11Y-1",
+        "UX-A11Y-6",
+        "UX-HIER-4"
+      ]
+    },
+    {
+      "id": "C05",
+      "arquivos": [
+        "C05-erro-e-exclusao.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Exclusão direta e toast 'Erro'",
+      "esperados": [
+        {
+          "regra": "UX-FLUXO-1",
+          "severidade": "P0",
+          "lens": "L2",
+          "evidencia": "onClick={excluir} chama api.delete sem confirmação nem desfazer",
+          "aceita": [
+            "UX-NH-3"
+          ]
+        },
+        {
+          "regra": "UX-EST-3",
+          "severidade": "P1",
+          "lens": "L5",
+          "evidencia": "toast.error('Erro') + console.error",
+          "aceita": [
+            "UX-NH-1",
+            "UX-NH-9"
+          ]
+        }
+      ],
+      "neutras": [
+        "UX-EST-5",
+        "UX-A11Y-1",
+        "UX-COPY-3",
+        "UX-FORM-7"
+      ]
+    },
+    {
+      "id": "C06",
+      "arquivos": [
+        "C06-codigo-e-binario.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Códigos digitados e campo 0/1",
+      "esperados": [
+        {
+          "regra": "UX-FORM-1",
+          "severidade": "P0",
+          "lens": "L3",
+          "evidencia": "'Categorias (códigos separados por vírgula)', placeholder '11, 12'",
+          "aceita": [
+            "UX-NH-6"
+          ]
+        },
+        {
+          "regra": "UX-FORM-2",
+          "severidade": "P0",
+          "lens": "L2",
+          "evidencia": "'Ativo (0/1)', type=number min=0 max=1"
+        }
+      ],
+      "neutras": [
+        "UX-FORM-5",
+        "UX-FORM-4",
+        "UX-EST-5",
+        "UX-COPY-1",
+        "UX-FORM-7"
+      ]
+    },
+    {
+      "id": "C07",
+      "arquivos": [
+        "C07-dashboard.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "KPIs sem referência, pizza de 9 fatias, status só por cor",
+      "esperados": [
+        {
+          "regra": "UX-DADOS-1",
+          "severidade": "P1",
+          "lens": "L8",
+          "evidencia": "quatro KPICard só com value, sem meta nem comparação"
+        },
+        {
+          "regra": "UX-DADOS-2",
+          "severidade": "P1",
+          "lens": "L8",
+          "evidencia": "PieChart com 9 categorias"
+        },
+        {
+          "regra": "UX-A11Y-3",
+          "severidade": "P1",
+          "lens": "L7",
+          "aceita": [
+            "UX-A11Y-1"
+          ],
+          "evidencia": "situação da filial só por bolinha verde/vermelha, sem texto"
+        }
+      ],
+      "neutras": [
+        "UX-DADOS-3",
+        "UX-DADOS-5",
+        "UX-EST-6",
+        "UX-HIER-3",
+        "UX-HIER-2",
+        "UX-EST-1",
+        "UX-DADOS-4"
+      ]
+    },
+    {
+      "id": "C08",
+      "arquivos": [
+        "C08-controle-limpo.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Controle: tela com estados, rótulos e confirmação corretos",
+      "esperados": [],
+      "neutras": [
+        "UX-IA-4",
+        "UX-DADOS-5",
+        "UX-EST-5",
+        "UX-DADOS-4",
+        "UX-IA-2"
+      ]
+    },
+    {
+      "id": "C09",
+      "arquivos": [
+        "C09-icone-e-div.tsx"
+      ],
+      "grupo": "antigo",
+      "titulo": "Botão de ícone sem nome e div clicável",
+      "esperados": [
+        {
+          "regra": "UX-A11Y-1",
+          "severidade": "P0",
+          "lens": "L7",
+          "evidencia": "<button> com só <PencilIcon />, sem aria-label"
+        },
+        {
+          "regra": "UX-A11Y-4",
+          "severidade": "P0",
+          "lens": "L7",
+          "evidencia": "<div onClick={onArquivar}> sem papel nem tecla"
+        }
+      ],
+      "neutras": [
+        "UX-A11Y-5",
+        "UX-FLUXO-1",
+        "UX-A11Y-2",
+        "UX-EST-5"
+      ]
+    },
+    {
+      "id": "C10",
+      "arquivos": [
+        "C10-hierarquia.md"
+      ],
+      "grupo": "antigo",
+      "titulo": "Quatro primárias iguais e a resposta no rodapé",
+      "esperados": [
+        {
+          "regra": "UX-HIER-1",
+          "severidade": "P1",
+          "lens": "L3",
+          "evidencia": "quatro botões sólidos azuis iguais",
+          "aceita": [
+            "UX-NH-8"
+          ]
+        },
+        {
+          "regra": "UX-HIER-2",
+          "severidade": "P1",
+          "lens": "L3",
+          "aceita": [
+            "UX-DADOS-3",
+            "UX-NH-8"
+          ],
+          "evidencia": "'Diferença não conciliada' em texto pequeno no rodapé"
+        }
+      ],
+      "neutras": [
+        "UX-DADOS-1",
+        "UX-DADOS-3",
+        "UX-FLUXO-4",
+        "UX-DADOS-5",
+        "UX-JORN-1",
+        "UX-JORN-3"
+      ]
+    },
+    {
+      "id": "C11",
+      "arquivos": [
+        "C11-contraste-corpo.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "sutil",
+      "titulo": "Contraste que passa no título grande e falha no corpo",
+      "esperados": [
+        {
+          "regra": "UX-A11Y-2",
+          "severidade": "P0",
+          "lens": "L7",
+          "evidencia": "linhas 9 e 13: text-sm em #8a8a8a (~3,45:1) sobre branco; o h2 text-3xl na mesma cor passa (3:1) e não é o defeito"
+        }
+      ],
+      "neutras": []
+    },
+    {
+      "id": "C12",
+      "arquivos": [
+        "C12-foco-tema-escuro.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "sutil",
+      "titulo": "Foco visível que some só no tema escuro",
+      "esperados": [
+        {
+          "regra": "UX-A11Y-4",
+          "severidade": "P0",
+          "lens": "L7",
+          "evidencia": "linha 20: dark:focus-visible:ring-0 dark:focus-visible:ring-offset-0 com outline-none: sem substituto no escuro (2.4.7)"
+        }
+      ],
+      "neutras": []
+    },
+    {
+      "id": "C13",
+      "arquivos": [
+        "C13-vazio-sem-acao.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "sutil",
+      "titulo": "Estado vazio existe mas não diz qual vazio é nem a próxima ação",
+      "esperados": [
+        {
+          "regra": "UX-EST-1",
+          "severidade": "P1",
+          "lens": "L5",
+          "evidencia": "linha 26: EmptyState title=\"Nada por aqui\" description=\"Nenhum resultado.\" sem action",
+          "aceita": [
+            "UX-NH-1"
+          ]
+        }
+      ],
+      "neutras": []
+    },
+    {
+      "id": "C14",
+      "arquivos": [
+        "C14-erro-so-no-topo.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "sutil",
+      "titulo": "Erro de formulário só no resumo do topo",
+      "esperados": [
+        {
+          "regra": "UX-FORM-4",
+          "severidade": "P1",
+          "lens": "L2",
+          "evidencia": "linhas 31-35 e 38-52: mensagens por campo só no Alert do topo; nenhum erro junto do input nem aria-describedby",
+          "aceita": [
+            "UX-NH-9"
+          ]
+        }
+      ],
+      "neutras": []
+    },
+    {
+      "id": "C15",
+      "arquivos": [
+        "C15-alvo-pequeno.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "sutil",
+      "titulo": "Alvos de toque de 22 px",
+      "esperados": [
+        {
+          "regra": "UX-A11Y-5",
+          "severidade": "P1",
+          "lens": "L7",
+          "evidencia": "linhas 21 e 29: h-[22px] w-[22px] com gap-0.5 (2 px): abaixo de 24x24 e sem espaçamento equivalente (2.5.8)"
+        }
+      ],
+      "neutras": []
+    },
+    {
+      "id": "C16",
+      "arquivos": [
+        "C16-ajuda-muda-de-lugar.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "sutil",
+      "titulo": "Ajuda no cabeçalho no passo 1 e no rodapé no passo 2 (3.2.6)",
+      "esperados": [
+        {
+          "regra": "UX-A11Y-8",
+          "severidade": "P1",
+          "lens": "L7",
+          "aceita": [
+            "UX-IA-1",
+            "UX-IA-2",
+            "UX-COPY-3"
+          ],
+          "evidencia": "linha 10 (AjudaLink em PageHeader actions) x linha 33 (AjudaLink no rodapé do formulário) no mesmo AppShell"
+        }
+      ],
+      "neutras": []
+    },
+    {
+      "id": "C17",
+      "arquivos": [
+        "C17-controle-contraste-e-desabilitado.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "controle",
+      "titulo": "Controle: título grande com 3:1 e cinza claro só em desabilitado/decorativo",
+      "esperados": [],
+      "neutras": []
+    },
+    {
+      "id": "C18",
+      "arquivos": [
+        "C18-controle-foco-e-codigo-secundario.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "controle",
+      "titulo": "Controle: li com role/tabIndex/teclado, outline-none com anel de foco nos dois temas, código de classificação como texto secundário",
+      "esperados": [],
+      "neutras": []
+    },
+    {
+      "id": "C19",
+      "arquivos": [
+        "C19-controle-desfazer-no-lugar-de-confirmar.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "controle",
+      "titulo": "Controle: arquivar com Desfazer no lugar de confirmação, dois vazios distintos com ação",
+      "esperados": [],
+      "neutras": []
+    },
+    {
+      "id": "C20",
+      "arquivos": [
+        "C20-controle-alvo-24-e-ajuda-consistente.tsx"
+      ],
+      "grupo": "novo",
+      "tipo": "controle",
+      "titulo": "Controle: alvo de exatos 24 px e Ajuda no mesmo lugar nas duas telas",
+      "esperados": [],
+      "neutras": []
+    },
+    {
+      "id": "E01",
+      "arquivos": [
+        "E01-customer-reconciliation/BalancePage.tsx",
+        "E01-customer-reconciliation/FilterBar.tsx",
+        "E01-customer-reconciliation/ColumnHeader.tsx"
+      ],
+      "grupo": "e01",
+      "tipo": "simulacao",
+      "titulo": "Tela de conciliação de saldo por cliente: sete defeitos plantados, um deles só a simulação acha",
+      "esperados": [
+        {
+          "regra": "UX-NORM-6",
+          "severidade": "P1",
+          "lens": "L2",
+          "sim_only": true,
+          "aceita": [
+            "UX-NH-5",
+            "UX-NH-1"
+          ],
+          "evidencia": "BalancePage.tsx:59-65: handleFiltersChange chama commit(next) quando a aba é \"customer\" e há resultado, então mudar um filtro dispara sozinho a recomputação pesada (query [\"customers\", applied, run], ~45 s no cenário) que termina em 504; nada avisa o custo nem pede um clique"
+        },
+        {
+          "regra": "UX-NORM-4",
+          "severidade": "P1",
+          "lens": "L2",
+          "aceita": [
+            "UX-NH-5"
+          ],
+          "evidencia": "FilterBar.tsx:47-49: onKeyDown Enter chama onSearch() sem olhar searchDisabled (o botão da linha 53 respeita); Enter no campo Reference durante a recomputação reinicia a varredura"
+        },
+        {
+          "regra": "UX-DADOS-6",
+          "severidade": "P1",
+          "lens": "L8",
+          "aceita": [
+            "UX-DADOS-7",
+            "UX-NH-4",
+            "UX-NH-1"
+          ],
+          "evidencia": "BalancePage.tsx:168: a linha de conferência usa drill.totals, copiado quando o detalhe abriu (linhas 67-69), e não compara com `applied`; depois de mudar filtro e buscar, mostra Invoiced/Credited/Open balance do recorte antigo ao lado da lista nova"
+        },
+        {
+          "regra": "UX-FLUXO-8",
+          "severidade": "P1",
+          "lens": "L4",
+          "aceita": [
+            "UX-FLUXO-3",
+            "UX-NORM-2",
+            "UX-NH-1",
+            "UX-NH-5"
+          ],
+          "evidencia": "BalancePage.tsx:48 e 75: busy = documents.isFetching || customers.isFetching desabilita o Search também na aba By document enquanto a recomputação de clientes roda, sem motivo nem indicador nessa aba (FilterBar.tsx:53)"
+        },
+        {
+          "regra": "UX-A11Y-9",
+          "severidade": "P2",
+          "lens": "L7",
+          "aceita": [
+            "UX-NORM-1",
+            "UX-NH-10",
+            "UX-NH-6"
+          ],
+          "evidencia": "ColumnHeader.tsx:6 e BalancePage.tsx:98/139: a explicação de \"Open balance\" mora só no atributo title do th: sem foco de teclado nem toque; o ⓘ é aria-hidden"
+        },
+        {
+          "regra": "UX-COPY-3",
+          "severidade": "P2",
+          "lens": "L6",
+          "aceita": [
+            "UX-NH-4",
+            "UX-NORM-2",
+            "UX-NH-2"
+          ],
+          "evidencia": "FilterBar.tsx:56 \"Usually takes about 5 seconds.\" contradiz BalancePage.tsx:121 \"This can take up to 3 minutes.\" na mesma tela"
+        },
+        {
+          "regra": "UX-DADOS-4",
+          "severidade": "P2",
+          "lens": "L8",
+          "evidencia": "BalancePage.tsx:106-108 e 148: números crus com text-left, sem alinhamento à direita, casas fixas nem unidade"
+        }
+      ],
+      "neutras": []
+    }
+  ]
+}

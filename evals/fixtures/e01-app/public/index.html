@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balance reconciliation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Balance reconciliation</h1>
+
+    <div class="filters" role="search">
+      <label>Status
+        <select id="f-status" data-testid="filter-status">
+          <option value="open">Open</option>
+          <option value="settled">Settled</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>Branch
+        <select id="f-branch" data-testid="filter-branch">
+          <option value="all">All branches</option>
+          <option value="north">North</option>
+          <option value="south">South</option>
+        </select>
+      </label>
+      <label>Reference
+        <input id="f-reference" data-testid="filter-reference" placeholder="Document or customer">
+      </label>
+      <button id="search" data-testid="search" type="button">Search</button>
+      <span class="hint">Usually takes about 5 seconds.</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-document" data-testid="tab-document" aria-selected="true">By document</button>
+      <button role="tab" id="tab-customer" data-testid="tab-customer" aria-selected="false">By customer</button>
+    </div>
+
+    <section id="panel-document" role="tabpanel" aria-labelledby="tab-document"></section>
+    <section id="panel-customer" role="tabpanel" aria-labelledby="tab-customer" hidden></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/richer-ux-skill/schemas/criterion.schema.json",
+  "title": "UX acceptance criterion (UXA)",
+  "description": "One UXA in the fixed format: id, job step / outcome, signal(s) it prevents, Given/When/Then, verification, status. Testable by someone who has not read the journey. Business-rule criteria are NOT UXA: they go to a human. Machine values are English; the rendered text follows --lang.",
+  "type": "object",
+  "required": [
+    "id",
+    "step",
+    "signals",
+    "given",
+    "when",
+    "then",
+    "verification",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^UXA-[0-9]+$"
+    },
+    "step": {
+      "description": "Job-map step and outcome the criterion protects, e.g. 'Wait / minimize the time spent not knowing whether it froze'.",
+      "type": "string",
+      "minLength": 3
+    },
+    "signals": {
+      "description": "At least one catalog signal (or house signal) the criterion prevents.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(UX-[A-Z0-9]+-[0-9]+|HOUSE-[0-9]+)$"
+      }
+    },
+    "given": {
+      "type": "string",
+      "minLength": 3
+    },
+    "when": {
+      "type": "string",
+      "minLength": 3
+    },
+    "then": {
+      "type": "string",
+      "minLength": 3
+    },
+    "verification": {
+      "description": "How it is verified: e2e test, inspection, simulation cell (persona x perturbation x task) or measurement.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "e2e",
+          "inspection",
+          "simulation-cell",
+          "measurement"
+        ]
+      }
+    },
+    "status": {
+      "enum": [
+        "hypothesis",
+        "confirmed"
+      ]
+    },
+    "confirmed_by": {
+      "description": "Who confirmed (required when status is confirmed). Never the agent that wrote it nor the implementer.",
+      "type": "string"
+    },
+    "confirmed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "confirmation_citation": {
+      "description": "N1 only: when the conductor confirms in place of the key user, the quote or data point that backs it (prefix fala:, dado: or log:).",
+      "type": "string",
+      "pattern": "^(fala|dado|log):"
+    },
+    "origin": {
+      "description": "Where the claim comes from: fala:, dado:, log: (prefixes kept in every language) or assumption (suposição in pt-BR). An assumption that changes the screen becomes a question instead.",
+      "type": "string",
+      "pattern": "^(fala:|dado:|log:|assumption|suposição)"
+    },
+    "source": {
+      "description": "How the criterion came to exist.",
+      "enum": [
+        "journey",
+        "walkthrough",
+        "review-p0",
+        "sustain"
+      ]
+    },
+    "cell": {
+      "description": "Simulation cell that re-runs as acceptance test, e.g. P-1/hurry/T5.",
+      "type": "string"
+    },
+    "derived_from": {
+      "description": "Finding key (findings.json) that produced this criterion, for source review-p0 or sustain.",
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "confirmed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "confirmed_by",
+          "confirmed_on"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "contains": {
+              "const": "simulation-cell"
+            }
+          }
+        },
+        "required": [
+          "verification"
+        ]
+      },
+      "then": {
+        "required": [
+          "cell"
+        ]
+      }
+    }
+  ]
+}

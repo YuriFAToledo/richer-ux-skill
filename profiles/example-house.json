@@ -1,0 +1,108 @@
+{
+  "name": "example-house",
+  "extends": "default",
+  "description": "EXAMPLE of a house profile: HOUSE-1 to HOUSE-3 are example rules of a house profile (design opinion, not consensus), layered over the default. Copy it, rename it, keep only what your team actually enforces. It shows the override mechanism and nothing else.",
+  "how_it_merges": {
+    "objects": "deep merge over profiles/default.json",
+    "arrays": "replaced, not concatenated",
+    "house_signals": "appended to the catalog for the lens named in each entry's lens field; ids are HOUSE-n",
+    "blocking": "a house signal with blocking true counts as P0 criterion (f) when violated"
+  },
+  "house_signals": [
+    {
+      "id": "HOUSE-1",
+      "lens": "L6",
+      "severity": "P1",
+      "blocking": true,
+      "title": {
+        "en": "Internal codes or enum values shown to the user",
+        "pt-BR": "Códigos internos ou valores de enum mostrados ao usuário"
+      },
+      "check": {
+        "en": "Any visible text that is a raw identifier, status enum, slug or database value instead of a name the user would say.",
+        "pt-BR": "Qualquer texto visível que seja identificador cru, enum de status, slug ou valor de banco em vez de um nome que o usuário diria."
+      },
+      "fix": {
+        "en": "Map every code to a plain-language label before it reaches the screen.",
+        "pt-BR": "Mapear todo código para um rótulo em linguagem do usuário antes de chegar à tela."
+      },
+      "evidence": {
+        "en": "The literal visible string and where it appears.",
+        "pt-BR": "A string visível literal e onde ela aparece."
+      }
+    },
+    {
+      "id": "HOUSE-2",
+      "lens": "L8",
+      "severity": "P2",
+      "blocking": false,
+      "title": {
+        "en": "More than one encoding for the same fact",
+        "pt-BR": "Mais de uma codificação para o mesmo fato"
+      },
+      "check": {
+        "en": "The same fact (for example a status) shown at once as a color, an icon and a label, or the same number shown in two formats on one screen.",
+        "pt-BR": "O mesmo fato (por exemplo um status) mostrado ao mesmo tempo como cor, ícone e rótulo, ou o mesmo número em dois formatos na mesma tela."
+      },
+      "fix": {
+        "en": "Pick one encoding per fact and use it everywhere.",
+        "pt-BR": "Escolher uma codificação por fato e usá-la em toda parte."
+      },
+      "evidence": {
+        "en": "Both renderings of the fact, with their locations.",
+        "pt-BR": "As duas representações do fato, com seus locais."
+      }
+    },
+    {
+      "id": "HOUSE-3",
+      "lens": "L5",
+      "severity": "P2",
+      "blocking": false,
+      "title": {
+        "en": "Healthy persistent state announced with a badge",
+        "pt-BR": "Estado saudável persistente anunciado com selo"
+      },
+      "check": {
+        "en": "A permanent 'all good' indicator on every row; the normal state should be silent and only exceptions should speak.",
+        "pt-BR": "Indicador permanente de 'tudo certo' em toda linha; o estado normal deve ser silencioso e só a exceção deve falar."
+      },
+      "fix": {
+        "en": "Show nothing for the healthy state; keep emphasis for exceptions.",
+        "pt-BR": "Não mostrar nada no estado saudável; reservar destaque para exceções."
+      },
+      "evidence": {
+        "en": "Screenshot of the repeated indicator and a count of rows carrying it.",
+        "pt-BR": "Captura do indicador repetido e a contagem de linhas que o carregam."
+      }
+    }
+  ],
+  "levels": {
+    "N1": {
+      "lenses": [
+        "L4",
+        "L5",
+        "L6",
+        "L2"
+      ]
+    }
+  },
+  "severity": {
+    "p0_criteria": {
+      "f": "a house signal with blocking true is violated (HOUSE-1 in this example)"
+    }
+  },
+  "gates": {
+    "profiles": {
+      "product": {
+        "levels": {
+          "N1": {
+            "p0_blocks_when": "confidence >= C2"
+          }
+        }
+      }
+    }
+  },
+  "confirmation": {
+    "deadline_business_days": 3
+  }
+}

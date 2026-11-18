@@ -1,0 +1,5 @@
+node_modules/
+evals/runs/
+sim-out/
+.env
+.env.*

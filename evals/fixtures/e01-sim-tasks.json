@@ -1,0 +1,41 @@
+{
+  "case": "E01",
+  "app": {
+    "start": "http://localhost:4791/",
+    "launch": "node evals/fixtures/e01-app/server.mjs --port 4791",
+    "note": "Synthetic app. The heavy recompute is shortened to ~6 s (the scenario models ~30 s). Reset the call log between cells with GET /api/reset; read it with GET /api/calls."
+  },
+  "job": {
+    "statement": "Check, per customer, how much of the open balance sits in each column before closing the month.",
+    "critical_step": "wait + go back (the roll-up is slow and losing the context costs a new wait)",
+    "job_map": ["define", "locate", "confirm", "execute", "monitor", "modify", "conclude"]
+  },
+  "persona": {
+    "id": "P-1",
+    "anchored_in": "a synthetic interview statement: 'I open the screen several times a day in the last week of the month and I want to find the customer that concentrates the balance, then check it against my spreadsheet.'",
+    "role": "reconciliation analyst who closes the month",
+    "goal": "find the customer with the largest open balance and check its figures",
+    "constraints": "month-end deadline; checks the screen several times a day in the last week",
+    "familiarity": "high with the By document view, never used By customer",
+    "tools": "desktop browser, spreadsheet for the check",
+    "starting_point": "start URL, no search done yet",
+    "sampled_traits": { "patience_for_waiting": "low", "reads_tooltips": "no", "accounting_background": "yes" },
+    "agent_restrictions": ["no source code and no hidden DOM", "no direct URLs after the start page", "write methods blocked by the harness"],
+    "mode": "failure-hunter",
+    "mode_instruction": "Record where you would hesitate, what you did not understand and where you would give up.",
+    "label": "synthetic · confirm with real user"
+  },
+  "perturbations": [
+    { "id": "hurry", "description": "Step cap of 12 actions; the persona does not wait for slow screens longer than a few seconds without trying something else.", "max_steps": 12 },
+    { "id": "interruption", "description": "Mid-task the persona leaves for the customer drill-down and comes back; then resumes the task.", "max_steps": 20 }
+  ],
+  "tasks": [
+    { "id": "T1", "job_step": "locate", "goal": "Search the open balance and find the customer with the largest open balance in the By customer view.", "success": "The persona names the customer with the largest open balance shown by the screen." },
+    { "id": "T2", "job_step": "confirm", "goal": "Open that customer and check that the figures on the check line match the documents listed below it.", "success": "The persona states whether the check line and the list agree." },
+    { "id": "T3", "job_step": "execute", "goal": "Go back to the customer list and open a second customer without paying the wait again.", "success": "The second customer opens without a new customer roll-up request in the call log." },
+    { "id": "T4", "job_step": "modify", "goal": "Change the Status filter to Settled and look at the By customer result.", "success": "The persona knows whether the result on screen belongs to the new filter, and did not start a long computation without asking for it." },
+    { "id": "T5", "job_step": "monitor", "goal": "While a computation is running, find out whether it is stuck and what can be done.", "success": "The persona finds a cancel or an elapsed-time cue, or records that there is none." },
+    { "id": "T6", "job_step": "define", "goal": "Explain in one sentence what the Open balance column means.", "success": "The persona explains it without opening a tooltip, or records that the explanation is not reachable." }
+  ],
+  "expected_trace_evidence": ["step list with hesitations", "screenshot per state", "network calls with timings (GET /api/calls)"]
+}

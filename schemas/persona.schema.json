@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/richer-ux-skill/schemas/persona.schema.json",
+  "title": "Synthetic persona",
+  "description": "A persona is role + goal + constraints + familiarity + tools + starting point. No personality adjectives. At N1 it is anchored in what a real person said; at N2/N3 its traits are drawn in code from a declared distribution (scripts/sample-personas.mjs) with a recorded seed. Temperature only varies wording.",
+  "type": "object",
+  "required": [
+    "id", "anchored_in", "role", "goal", "constraints", "familiarity", "tools", "start_point",
+    "sampled_traits", "sampling", "perturbations", "modes", "agent_restrictions", "label"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^P-[A-Za-z0-9]+$" },
+    "anchored_in": {
+      "description": "Real data the persona stands on: 'fala:<quote ref>', 'dado:<source>', 'log:<source>', or 'distribution:<name>' for drawn personas.",
+      "type": "string",
+      "pattern": "^(fala:|dado:|log:|distribution:)"
+    },
+    "role": { "type": "string", "minLength": 2 },
+    "goal": { "type": "string", "minLength": 2 },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "familiarity": { "type": "string", "minLength": 1 },
+    "tools": { "type": "array", "items": { "type": "string" } },
+    "start_point": { "type": "string", "minLength": 1 },
+    "sampled_traits": {
+      "description": "Traits drawn in code (or, for anchored personas, the traits the real person's data supports).",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "sampling": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "enum": ["anchored", "drawn"] },
+        "seed": { "type": ["integer", "string"] },
+        "draw": { "description": "Index of the persona in the draw (0-based).", "type": "integer", "minimum": 0 },
+        "distribution": { "description": "Name or hash of the declared distribution.", "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "method": { "const": "drawn" } }, "required": ["method"] },
+          "then": { "required": ["seed", "draw"] }
+        }
+      ]
+    },
+    "perturbations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["hurry", "interruption", "double-click", "typo", "distrust", "low-familiarity", "short-memory"]
+      }
+    },
+    "modes": {
+      "description": "Every round runs the persona in both modes. Failure-hunter: record where you would hesitate, what you did not understand, where you would give up.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["normal", "failure-hunter"] }
+    },
+    "agent_restrictions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "label": { "const": "synthetic · confirm with real user" }
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "journey",
+    "slug": "journey",
+    "name": { "en": "Journey (before code)", "pt-BR": "Jornada (antes do código)" },
+    "question": {
+      "en": "Who is this for, what do they want to get done, and which step of their job does this work actually serve?",
+      "pt-BR": "Para quem é, o que a pessoa quer resolver e qual etapa do trabalho dela este trabalho realmente atende?"
+    },
+    "evidence": {
+      "en": "A persona and goal with a cited source, the job or journey map, and the acceptance criteria that cover each desired outcome.",
+      "pt-BR": "Persona e objetivo com fonte citada, o mapa do trabalho ou da jornada, e os critérios de aceite que cobrem cada resultado desejado."
+    },
+    "agent": "ux-journey"
+  },
+  {
+    "id": "L1",
+    "slug": "heuristics",
+    "name": { "en": "Heuristics", "pt-BR": "Heurísticas" },
+    "question": {
+      "en": "Does the screen break any of the ten general usability heuristics, and how severe is it for this person and task?",
+      "pt-BR": "A tela quebra alguma das dez heurísticas gerais de usabilidade, e com que gravidade para esta pessoa e tarefa?"
+    },
+    "evidence": {
+      "en": "Screen, element and heuristic, with the three severity factors: how often it happens, how hard it is to overcome and how persistent it is.",
+      "pt-BR": "Tela, elemento e heurística, com os três fatores de severidade: frequência, dificuldade de superar e persistência."
+    },
+    "agent": "ux-lens-l1-heuristics"
+  },
+  {
+    "id": "L2",
+    "slug": "action-error",
+    "name": { "en": "Action and error", "pt-BR": "Ação e erro" },
+    "question": {
+      "en": "For each action: what signals it, what feedback does it give, and what happens on error, double click, interruption, a long batch or an irreversible step?",
+      "pt-BR": "Para cada ação: o que a sinaliza, que retorno dá, e o que acontece em erro, clique duplo, interrupção, lote longo ou passo irreversível?"
+    },
+    "evidence": {
+      "en": "The action, the state before and after, and what happens on failure (network record, trace or handler code).",
+      "pt-BR": "A ação, o estado antes e depois e o que acontece na falha (registro de rede, rastro ou código do handler)."
+    },
+    "agent": "ux-lens-l2-action-error"
+  },
+  {
+    "id": "L3",
+    "slug": "cognitive-load",
+    "name": { "en": "Cognitive load", "pt-BR": "Carga cognitiva" },
+    "question": {
+      "en": "Does the screen ask the person to choose, remember, aim or wait more than they should?",
+      "pt-BR": "A tela pede à pessoa que escolha, lembre, mire ou espere mais do que deveria?"
+    },
+    "evidence": {
+      "en": "A count or a measurement (number of options, pixels, milliseconds, steps). Without a number it is not a finding.",
+      "pt-BR": "Uma contagem ou medição (número de opções, pixels, milissegundos, passos). Sem número não é achado."
+    },
+    "agent": "ux-lens-l3-cognitive-load"
+  },
+  {
+    "id": "L4",
+    "slug": "journey-flow",
+    "name": { "en": "Journey and flow", "pt-BR": "Jornada e fluxo" },
+    "question": {
+      "en": "Do the screens cover the steps of the job, hand over between steps without losing context, and keep the view recoverable by URL?",
+      "pt-BR": "As telas cobrem as etapas do trabalho, passam de uma etapa à outra sem perder contexto e mantêm a visão recuperável pela URL?"
+    },
+    "evidence": {
+      "en": "A navigation trace in the real UI: steps taken, what was kept or lost on back and reload, and the wait paid again.",
+      "pt-BR": "Um rastro de navegação na UI real: passos dados, o que foi mantido ou perdido ao voltar e recarregar, e a espera paga de novo."
+    },
+    "agent": "ux-lens-l4-journey-flow"
+  },
+  {
+    "id": "L5",
+    "slug": "states",
+    "name": { "en": "States", "pt-BR": "Estados" },
+    "question": {
+      "en": "Is every state designed and honest: empty (which empty), loading, error with a way out, partial, success, stale, interrupted and no access?",
+      "pt-BR": "Todo estado está desenhado e é honesto: vazio (qual vazio), carregando, erro com saída, parcial, sucesso, obsoleto, interrompido e sem acesso?"
+    },
+    "evidence": {
+      "en": "A screenshot of each provoked state, or the branch of code that is missing.",
+      "pt-BR": "Uma captura de cada estado provocado, ou o ramo de código que falta."
+    },
+    "agent": "ux-lens-l5-states"
+  },
+  {
+    "id": "L6",
+    "slug": "language",
+    "name": { "en": "Language", "pt-BR": "Linguagem" },
+    "question": {
+      "en": "Does every visible text speak the language of the person's work, with no technical identifiers and with numbers and dates in the right locale?",
+      "pt-BR": "Todo texto visível fala a língua do trabalho da pessoa, sem identificadores técnicos e com números e datas no idioma certo?"
+    },
+    "evidence": {
+      "en": "The literal visible text and where it appears.",
+      "pt-BR": "O texto literal visível e onde ele aparece."
+    },
+    "agent": "ux-lens-l6-language"
+  },
+  {
+    "id": "L7",
+    "slug": "accessibility",
+    "name": { "en": "Accessibility (WCAG 2.2 AA)", "pt-BR": "Acessibilidade (WCAG 2.2 AA)" },
+    "question": {
+      "en": "Can everyone who is meant to use the screen perceive, operate and understand it, including by keyboard and with assistive technology?",
+      "pt-BR": "Todos que deveriam usar a tela conseguem perceber, operar e entender, inclusive pelo teclado e com tecnologia assistiva?"
+    },
+    "evidence": {
+      "en": "An axe or contrast result, or a keyboard trace, together with the WCAG success criterion number.",
+      "pt-BR": "Um resultado do axe ou de contraste, ou um rastro de teclado, junto do número do critério de sucesso do WCAG."
+    },
+    "agent": "ux-lens-l7-accessibility"
+  },
+  {
+    "id": "L8",
+    "slug": "data",
+    "name": { "en": "Data and numbers", "pt-BR": "Dados e números" },
+    "question": {
+      "en": "Does each number have a reference, match its detail, reflect the current cut, and use one encoding per fact?",
+      "pt-BR": "Cada número tem referência, bate com o detalhe, reflete o recorte atual e usa uma codificação por fato?"
+    },
+    "evidence": {
+      "en": "The displayed value, the expected value or its source, and the steps to reproduce.",
+      "pt-BR": "O valor exibido, o valor esperado ou sua fonte e os passos para reproduzir."
+    },
+    "agent": "ux-lens-l8-data"
+  }
+]

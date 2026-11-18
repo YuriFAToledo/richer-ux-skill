@@ -1,0 +1,13 @@
+# Extends the default gitleaks ruleset.
+title = "richer-ux-skill gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fixtures and generated output are not scanned"
+paths = [
+  '''node_modules/''',
+  '''evals/runs/''',
+  '''sim-out/''',
+]
