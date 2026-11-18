@@ -60,11 +60,10 @@ A coluna "Lente" é a dona do sinal no catálogo (`catalog/signals.json`), deriv
 | C18 | controle: `outline-none` com anel de foco nos dois temas, `li` com papel e tecla, código secundário | nenhum |
 | C19 | controle: arquivar com "Desfazer" no lugar de confirmar; dois vazios com ação | nenhum |
 | C20 | controle: alvo de exatos 24 px; Ajuda no mesmo lugar nas duas telas | nenhum |
-| E01 | tela de conciliação por cliente (abaixo) | 7 itens: UX-NORM-6 (só simulação), UX-NORM-4, UX-FLUXO-3, UX-NORM-1 (L2), UX-DADOS-6, UX-DADOS-4 (L8), UX-COPY-3 (L6) |
+| E01 | tela de conciliação por cliente (abaixo) | 7 itens: UX-NORM-6 (só simulação), UX-NORM-4 (L2), UX-DADOS-6, UX-DADOS-4 (L8), UX-FLUXO-8 (L4), UX-A11Y-9 (L7), UX-COPY-3 (L6) |
 
-Totais: 31 itens esperados (24 em C01 a C20, 7 no E01). Por lente: L2 8 (7 fora o `sim_only`), L3 3, L5 5, L6 2,
-L7 9, L8 4. **L4 não tem item esperado** no gabarito atual: nenhum sinal de L4 foi plantado, então L4 só aparece na
-precisão (alarmes), não no recall. L1 é pontuada contra todos os itens que não são `sim_only` (30).
+Totais: 31 itens esperados (24 em C01 a C20, 7 no E01). Por lente: L2 6 (5 fora o `sim_only`), L3 3, L4 1, L5 5, L6 2,
+L7 10, L8 4. L1 é pontuada contra todos os itens que não são `sim_only` (30).
 
 **Os controles C18 a C20 eram falsos controles na medição de baseline** (tinham defeitos que o autor não percebeu ao
 escrevê-los; ver a seção de baseline). Continuam no gabarito como estão, porque o gabarito não se edita depois de uma
@@ -83,8 +82,8 @@ recomputação deve levar cerca de 30 s e termina em 502). O código está em
 | a | mudar um filtro com a aba por cliente aberta dispara sozinho a recomputação pesada, que termina em 502 (`sim_only`) | UX-NORM-6 | L2 | P1 |
 | b | Enter num campo de filtro ignora o estado desabilitado do Search e reinicia a recomputação | UX-NORM-4 | L2 | P1 |
 | c | a linha de conferência do detalhe mostra o total do recorte antigo ao lado da lista nova | UX-DADOS-6 | L8 | P1 |
-| d | Search desabilitado na outra aba, sem motivo nem indicador | UX-FLUXO-3 | L2 | P1 |
-| e | explicação da coluna "Open balance" só por `title` (hover), sem foco nem toque | UX-NORM-1 | L2 | P2 |
+| d | Search desabilitado na outra aba, sem motivo nem indicador | UX-FLUXO-8 | L4 | P1 |
+| e | explicação da coluna "Open balance" só por `title` (hover), sem foco nem toque | UX-A11Y-9 | L7 | P2 |
 | f | duas estimativas de tempo contraditórias na mesma tela ("about 5 seconds" e "up to 3 minutes") | UX-COPY-3 | L6 | P2 |
 | g | números crus alinhados à esquerda, sem casas fixas nem unidade | UX-DADOS-4 | L8 | P2 |
 

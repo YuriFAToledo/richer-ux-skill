@@ -1,4 +1,4 @@
-<!-- source: 2ea4f5cd5045 -->
+<!-- source: 29240800b7fd -->
 # Lens eval
 
 Measures whether the eight lenses of Richer-UX-skill (L1 to L8) find the UX problems we know exist on a screen without
@@ -63,11 +63,10 @@ The "Lens" column is the owner of the signal in the catalog (`catalog/signals.js
 | C18 | control: `outline-none` with a focus ring in both themes, `li` with role and key, secondary code | none |
 | C19 | control: archive with "Undo" instead of a confirmation; two empty states with an action | none |
 | C20 | control: target of exactly 24 px; Help in the same place on both screens | none |
-| E01 | per-customer reconciliation screen (below) | 7 items: UX-NORM-6 (simulation only), UX-NORM-4, UX-FLUXO-3, UX-NORM-1 (L2), UX-DADOS-6, UX-DADOS-4 (L8), UX-COPY-3 (L6) |
+| E01 | per-customer reconciliation screen (below) | 7 items: UX-NORM-6 (simulation only), UX-NORM-4 (L2), UX-DADOS-6, UX-DADOS-4 (L8), UX-FLUXO-8 (L4), UX-A11Y-9 (L7), UX-COPY-3 (L6) |
 
-Totals: 31 expected items (24 in C01 to C20, 7 in E01). Per lens: L2 8 (7 without the `sim_only` one), L3 3, L5 5, L6 2,
-L7 9, L8 4. **L4 has no expected item** in the current gabarito: no L4 signal was planted, so L4 only shows up in
-precision (alarms), not in recall. L1 is scored against every item that is not `sim_only` (30).
+Totals: 31 expected items (24 in C01 to C20, 7 in E01). Per lens: L2 6 (5 without the `sim_only` one), L3 3, L4 1, L5 5, L6 2,
+L7 10, L8 4. L1 is scored against every item that is not `sim_only` (30).
 
 **Controls C18 to C20 were false controls in the baseline measurement** (they had defects the author did not notice when
 writing them; see the baseline section). They stay in the gabarito as they are, because the gabarito is not edited after
@@ -86,8 +85,8 @@ recomputation is meant to take about 30 s and ends in a 502). The code is in
 | a | changing a filter with the by-customer tab open silently starts the heavy recomputation, which ends in a 502 (`sim_only`) | UX-NORM-6 | L2 | P1 |
 | b | Enter in a filter field ignores the disabled state of Search and restarts the recomputation | UX-NORM-4 | L2 | P1 |
 | c | the check line of the drill-down shows the old scope's total next to the new list | UX-DADOS-6 | L8 | P1 |
-| d | Search disabled in the other tab, with no reason or indicator | UX-FLUXO-3 | L2 | P1 |
-| e | explanation of the "Open balance" column only through `title` (hover), no focus or touch | UX-NORM-1 | L2 | P2 |
+| d | Search disabled in the other tab, with no reason or indicator | UX-FLUXO-8 | L4 | P1 |
+| e | explanation of the "Open balance" column only through `title` (hover), no focus or touch | UX-A11Y-9 | L7 | P2 |
 | f | two contradictory time estimates on the same screen ("about 5 seconds" and "up to 3 minutes") | UX-COPY-3 | L6 | P2 |
 | g | raw numbers left-aligned, no fixed decimals or unit | UX-DADOS-4 | L8 | P2 |
 

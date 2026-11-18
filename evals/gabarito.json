@@ -499,7 +499,7 @@
             "UX-NH-5",
             "UX-NH-1"
           ],
-          "evidencia": "BalancePage.tsx:59-65: handleFiltersChange chama commit(next) quando a aba é \"customer\" e há resultado, então mudar um filtro dispara sozinho a recomputação pesada (query [\"customers\", applied, run], ~45 s no cenário) que termina em 504; nada avisa o custo nem pede um clique"
+          "evidencia": "BalancePage.tsx:59-65: handleFiltersChange chama commit(next) quando a aba é \"customer\" e há resultado, então mudar um filtro dispara sozinho a recomputação pesada (query [\"customers\", applied, run], ~30 s no cenário) que termina em 502; nada avisa o custo nem pede um clique"
         },
         {
           "regra": "UX-NORM-4",
