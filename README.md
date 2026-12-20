@@ -90,14 +90,14 @@ See `docs/en/consolidacao-e-severidade.md`.
 ## Installation
 
 ```
-/plugin marketplace add Kavex-at/richer-ux-skill
+/plugin marketplace add YuriFAToledo/richer-ux-skill
 /plugin install richer-ux-skill@richer-ux-skill
 ```
 
 To pin the version (recommended in pipelines), use the tag:
 
 ```
-/plugin marketplace add Kavex-at/richer-ux-skill#v0.1.0
+/plugin marketplace add YuriFAToledo/richer-ux-skill#v0.1.0
 /plugin install richer-ux-skill@richer-ux-skill
 ```
 

@@ -28,7 +28,7 @@ confidence C3 or higher (a lying state or a measured business error) may block r
 
 ## How a pipeline adopts it
 
-1. **Pin the version by tag.** Install with `/plugin marketplace add Kavex-at/richer-ux-skill#v0.1.0`. Updating is an
+1. **Pin the version by tag.** Install with `/plugin marketplace add YuriFAToledo/richer-ux-skill#v0.1.0`. Updating is an
    explicit decision, not a side effect.
 2. **House profile on top.** Keep the profile in your own repository and point the pipeline at it; do not edit
    `profiles/default.json` in a fork.

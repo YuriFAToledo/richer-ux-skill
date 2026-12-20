@@ -88,14 +88,14 @@ Veja `docs/pt-BR/consolidacao-e-severidade.md`.
 ## Instalação
 
 ```
-/plugin marketplace add Kavex-at/richer-ux-skill
+/plugin marketplace add YuriFAToledo/richer-ux-skill
 /plugin install richer-ux-skill@richer-ux-skill
 ```
 
 Para fixar a versão (recomendado em pipelines), use a tag:
 
 ```
-/plugin marketplace add Kavex-at/richer-ux-skill#v0.1.0
+/plugin marketplace add YuriFAToledo/richer-ux-skill#v0.1.0
 /plugin install richer-ux-skill@richer-ux-skill
 ```
 

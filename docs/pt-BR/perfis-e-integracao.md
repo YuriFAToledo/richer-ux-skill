@@ -27,7 +27,7 @@ evidência de confiança C3 ou mais (estado que mente ou erro de negócio medido
 
 ## Como um pipeline adota
 
-1. **Fixe a versão por tag.** Instale com `/plugin marketplace add Kavex-at/richer-ux-skill#v0.1.0`. Atualizar é
+1. **Fixe a versão por tag.** Instale com `/plugin marketplace add YuriFAToledo/richer-ux-skill#v0.1.0`. Atualizar é
    decisão explícita, não efeito colateral.
 2. **Perfil da casa por cima.** Mantenha o perfil num repositório seu e aponte o pipeline para ele; não altere
    `profiles/default.json` num fork.
