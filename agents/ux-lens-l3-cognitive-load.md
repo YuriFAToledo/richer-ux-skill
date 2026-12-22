@@ -32,7 +32,7 @@ Report only signals whose `lens` is `L3` in the catalog. If you see a defect own
 
 ## What you measure
 
-Options per decision, primary actions per screen, target size and distance, response time with no feedback (the ~400 ms line), grouping, values the person must carry between screens, steps for a frequent task.
+Options per decision, primary actions per screen, target size and distance, response time with no feedback (the ~400 ms line), grouping, values the person must carry between screens, steps for a frequent task, cards on a dashboard's first view, line length of running text, separators per item.
 
 **Evidence required for this lens:** A count or a measurement: number of options, pixels, milliseconds, number of steps. **Without a number it is not a finding.**
 

@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Format based on Keep a Changelog; versions follow SemVer.
 
+## [Unreleased]
+
+### Added
+- 14 signals from public UI design sources (Justinmind UI design guides, uidesign.tips): HIER-5/6/7, FORM-9/10/11, JORN-5, LEI-9/10, DADOS-8, EST-11/12, NORM-12, NH-11. They enter as proposals: per the contributing rule, each still needs an ablation round in the eval before it counts for the gate.
+- 14 source entries in `catalog/sources.md`.
+
+### Changed
+- Checks of UX-IA-2, UX-DADOS-2 and UX-FORM-7 extended (breadcrumb current page, line chart implying values, Yes/No in confirmation dialogs).
+
 ## [0.1.0] - 2026-11-17
 
 First release. **The gate is informational** until the eval reaches recall >= 0.85 and precision >= 0.80 over 3
