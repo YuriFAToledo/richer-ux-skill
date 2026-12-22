@@ -208,3 +208,101 @@
 - Author / Autor: Mailchimp
 - Section / Seção: voice and tone, and the sections on writing for the interface (buttons, error messages, labels) / voz e tom, e as seções sobre escrever para a interface (botões, mensagens de erro, rótulos)
 - Link: https://styleguide.mailchimp.com/
+
+## jm-ui-design
+- Work (en): UI Design (overview)
+- Obra (pt-BR): UI design (visão geral)
+- Author / Autor: Justinmind
+- Section / Seção: anchor `#feedback` (feedback: notifications, dialogs, tooltips) / âncora `#feedback`
+- Link: https://www.justinmind.com/ui-design
+
+## jm-visual-hierarchy
+- Work (en): Visual hierarchy in UI design
+- Obra (pt-BR): Hierarquia visual em UI
+- Author / Autor: Justinmind
+- Section / Seção: numbered rules `#4-7` (typography) / regras numeradas `#4-7` (tipografia)
+- Link: https://www.justinmind.com/ui-design/visual-hierarchy
+
+## jm-space-layout
+- Work (en): Guide to space and layout in UI design
+- Obra (pt-BR): Guia de espaço e layout em UI
+- Author / Autor: Justinmind
+- Section / Seção: `#typography` (font families and line length) / `#typography` (famílias e medida da linha)
+- Link: https://www.justinmind.com/ui-design/guide-space-layout
+
+## jm-form-design
+- Work (en): Form design best practices
+- Obra (pt-BR): Boas práticas de design de formulários
+- Author / Autor: Justinmind
+- Section / Seção: `#input-controls`, `#validation-and-errors`, `#layout-and-structure`
+- Link: https://www.justinmind.com/blog/form-design/
+
+## jm-button-design
+- Work (en): Button design for websites and apps
+- Obra (pt-BR): Design de botões para sites e apps
+- Author / Autor: Justinmind
+- Section / Seção: `#states`
+- Link: https://www.justinmind.com/blog/button-design-websites-mobile-apps/
+
+## jm-progress-bars
+- Work (en): Progress bars in UI design
+- Obra (pt-BR): Barras de progresso em UI
+- Author / Autor: Justinmind
+- Section / Seção: numbered rules `#4-5` (position label and status icons) / regras `#4-5` (rótulo de posição e ícones de status)
+- Link: https://www.justinmind.com/ui-design/progress-bars
+
+## jm-dashboard-design
+- Work (en): Dashboard design best practices
+- Obra (pt-BR): Boas práticas de design de painéis
+- Author / Autor: Justinmind
+- Section / Seção: `#layout-and-hierarchy`, `#density-and-scope`, `#charts-and-tables`
+- Link: https://www.justinmind.com/ui-design/dashboard-design-best-practices-ux
+
+## jm-ui-principles
+- Work (en): UI design principles
+- Obra (pt-BR): Princípios de UI
+- Author / Autor: Justinmind
+- Section / Seção: `#feedback-and-error-handling`, `#user-control-and-efficiency`
+- Link: https://www.justinmind.com/ui-design/principles
+
+## jm-ui-patterns
+- Work (en): UI design patterns
+- Obra (pt-BR): Padrões de UI
+- Author / Autor: Justinmind
+- Section / Seção: `#pagination`, `#search-and-input-tolerance`
+- Link: https://www.justinmind.com/ui-design/patterns
+
+## jm-breadcrumbs
+- Work (en): Breadcrumb navigation
+- Obra (pt-BR): Navegação por trilha (breadcrumb)
+- Author / Autor: Justinmind
+- Section / Seção: `#current-page`, `#additional-guidance`
+- Link: https://www.justinmind.com/blog/breadcrumb-website-navigation/
+
+## jm-toggle-patterns
+- Work (en): Toggle button patterns
+- Obra (pt-BR): Padrões de botão liga/desliga
+- Author / Autor: Justinmind
+- Section / Seção: `#immediate-effect`
+- Link: https://www.justinmind.com/ui-design/toggle-button-patterns-examples
+
+## jm-lists
+- Work (en): List design in UI
+- Obra (pt-BR): Design de listas em UI
+- Author / Autor: Justinmind
+- Section / Seção: `#color-and-dividers`, `#interaction`
+- Link: https://www.justinmind.com/ui-design/list
+
+## jm-dropdown-design
+- Work (en): Drop-down list design
+- Obra (pt-BR): Design de listas suspensas
+- Author / Autor: Justinmind
+- Section / Seção: `#other-concrete-rules` (selection marker, search) / marca de seleção, busca
+- Link: https://www.justinmind.com/blog/drop-down-list-design/
+
+## uidesign-tips
+- Work (en): UI Design Tips
+- Obra (pt-BR): Dicas de UI Design
+- Author / Autor: uidesign.tips
+- Section / Seção: each tip is an anchor equal to the last segment of its URL, for example `#line-width` is https://uidesign.tips/ui-tips/line-width / cada dica é uma âncora igual ao último trecho da URL
+- Link: https://www.uidesign.tips/ui-tips

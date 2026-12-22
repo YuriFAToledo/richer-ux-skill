@@ -1295,8 +1295,8 @@
       "pt-BR": "A página não responde 'onde estou'"
     },
     "check": {
-      "en": "Open the page cold. Is there a title that names the content, an active state in the navigation, and (when deep) a way to see the parent?",
-      "pt-BR": "Abra a página sem contexto. Há título que nomeia o conteúdo, estado ativo na navegação e (quando profunda) um jeito de ver o nível acima?"
+      "en": "Open the page cold. Is there a title that names the content, an active state in the navigation, and (when deep) a way to see the parent? In a deep hierarchy, a breadcrumb should end with the current page as plain text (not a link) and use the same separator and labels everywhere.",
+      "pt-BR": "Abra a página sem contexto. Há título que nomeia o conteúdo, estado ativo na navegação e (quando profunda) um jeito de ver o nível acima? Em hierarquia profunda, a trilha deve terminar na página atual como texto simples (não link) e usar o mesmo separador e rótulos em todo lugar."
     },
     "fix": {
       "en": "Give the page a human title and mark the active item.",
@@ -1308,7 +1308,8 @@
     },
     "sources": [
       "nng-heuristics#1",
-      "krug-dont-make-me-think#6"
+      "krug-dont-make-me-think#6",
+      "jm-breadcrumbs#current-page"
     ],
     "since": "0.1.0"
   },
@@ -1718,8 +1719,8 @@
       "pt-BR": "Botão de envio com verbo vago, ou dois botões primários"
     },
     "check": {
-      "en": "Read the button labels. Do they say verb + object ('Save rule'), or are they 'OK' or 'Submit'? Is there exactly one primary action?",
-      "pt-BR": "Leia os rótulos dos botões. Dizem verbo + objeto ('Salvar regra') ou são 'OK' e 'Enviar'? Há exatamente uma ação primária?"
+      "en": "Read the button labels. Do they say verb + object ('Save rule'), or are they 'OK' or 'Submit'? Is there exactly one primary action? In confirmation dialogs, Yes/No are vague too: the button should state the action it performs.",
+      "pt-BR": "Leia os rótulos dos botões. Dizem verbo + objeto ('Salvar regra') ou são 'OK' e 'Enviar'? Há exatamente uma ação primária? Em diálogos de confirmação, Sim/Não também são vagos: o botão deve dizer a ação que executa."
     },
     "fix": {
       "en": "Use verb + object and keep one primary button.",
@@ -1732,7 +1733,8 @@
     "sources": [
       "nng-heuristics#2",
       "wroblewski-web-form-design#primary-and-secondary-actions",
-      "krug-dont-make-me-think#5"
+      "krug-dont-make-me-think#5",
+      "uidesign-tips#quick-ui-fixes"
     ],
     "since": "0.1.0"
   },
@@ -2229,8 +2231,8 @@
       "pt-BR": "Forma do gráfico não serve à pergunta"
     },
     "check": {
-      "en": "Check chart type against the question: a pie with more than about five slices, 3D, a dual axis, or a bar that does not start at zero misleads.",
-      "pt-BR": "Confira o tipo de gráfico contra a pergunta: pizza com mais de umas cinco fatias, 3D, eixo duplo ou barra que não começa no zero induzem a erro."
+      "en": "Check chart type against the question: a pie with more than about five slices, 3D, a dual axis, or a bar that does not start at zero misleads. A line implies values between its points: if the x-axis has few discrete categories, or a coarser grain than the line suggests (monthly totals drawn as a daily curve), it is a finding.",
+      "pt-BR": "Confira o tipo de gráfico contra a pergunta: pizza com mais de umas cinco fatias, 3D, eixo duplo ou barra que não começa no zero induzem a erro. A linha sugere valores entre os pontos: se o eixo x tem poucas categorias discretas, ou grão mais grosso do que a linha sugere (totais mensais desenhados como curva diária), é achado."
     },
     "fix": {
       "en": "Switch to the right form (ordered bars, a line).",
@@ -2242,7 +2244,8 @@
     },
     "sources": [
       "shneiderman-mantra",
-      "nng-heuristics#8"
+      "nng-heuristics#8",
+      "uidesign-tips#right-chart-type"
     ],
     "since": "0.1.0"
   },
@@ -2429,5 +2432,370 @@
       "wcag22#2.1.1"
     ],
     "since": "0.1.0"
+  },
+  {
+    "id": "UX-HIER-5",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "Typography with too many families, or heading levels that do not differ from each other or from body text",
+      "pt-BR": "Tipografia com famílias demais, ou níveis de título que não se distinguem entre si nem do texto corrido"
+    },
+    "check": {
+      "en": "List the distinct font families and, for each heading level and the body, the computed size and weight. More than 3 families is a finding; so is a pair of adjacent levels with the same size and the same weight, or levels whose size steps are irregular (no constant ratio).",
+      "pt-BR": "Liste as famílias tipográficas distintas e, para cada nível de título e para o corpo, o tamanho e o peso calculados. Mais de 3 famílias é achado; também é achado um par de níveis vizinhos com o mesmo tamanho e o mesmo peso, ou degraus de tamanho irregulares (sem razão constante)."
+    },
+    "fix": {
+      "en": "Reduce to at most 2 or 3 families and define one size/weight per level, scaling by a fixed ratio from the body size.",
+      "pt-BR": "Reduzir a no máximo 2 ou 3 famílias e definir um tamanho e um peso por nível, escalando por razão fixa a partir do corpo."
+    },
+    "evidence": {
+      "en": "Family count, and a table level / size / weight with the pairs that collide.",
+      "pt-BR": "Número de famílias e tabela nível / tamanho / peso com os pares que colidem."
+    },
+    "sources": [
+      "jm-visual-hierarchy#4-7",
+      "jm-space-layout#typography",
+      "uidesign-tips#visual-hierarchy",
+      "uidesign-tips#how-to-design-the-perfect-header"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-HIER-6",
+    "lens": "L2",
+    "severity": "P1",
+    "title": {
+      "en": "The destructive or irreversible choice is visually stronger than the safe one",
+      "pt-BR": "A escolha destrutiva ou irreversível é visualmente mais forte que a segura"
+    },
+    "check": {
+      "en": "In every confirmation dialog and every row with a destructive action, compare the styling of the destructive button with the safe one (fill, size, colour, position) and see which one holds initial focus or answers to Enter. The destructive one winning on any of these is a finding. (UX-FLUXO-1 owns a missing confirmation; UX-NORM-7 owns placement next to a harmless action.)",
+      "pt-BR": "Em todo diálogo de confirmação e em toda linha com ação destrutiva, compare o estilo do botão destrutivo com o do seguro (preenchimento, tamanho, cor, posição) e veja qual recebe o foco inicial ou responde ao Enter. Se o destrutivo ganhar em algum desses pontos, é achado. (UX-FLUXO-1 cuida da confirmação ausente; UX-NORM-7 cuida da posição ao lado de ação inofensiva.)"
+    },
+    "fix": {
+      "en": "Make the safe option the default and the strongest; render the destructive one as secondary using more than one cue (colour, weight, position).",
+      "pt-BR": "Tornar a opção segura a padrão e a mais forte; desenhar a destrutiva como secundária usando mais de um sinal (cor, peso, posição)."
+    },
+    "evidence": {
+      "en": "The two buttons with their computed style, and which one has initial focus.",
+      "pt-BR": "Os dois botões com o estilo calculado e qual deles tem o foco inicial."
+    },
+    "sources": [
+      "uidesign-tips#de-emphasize-dangerous-actions",
+      "jm-ui-principles#feedback-and-error-handling"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-HIER-7",
+    "lens": "L3",
+    "severity": "P3",
+    "title": {
+      "en": "A divider or border between every item of a list or menu",
+      "pt-BR": "Divisória ou borda entre todos os itens de uma lista ou menu"
+    },
+    "check": {
+      "en": "In each list, menu or card group, count the items and the separator lines (borders, rules). A separator on every item (separators >= items - 1) where spacing alone would group them is a finding; report both counts.",
+      "pt-BR": "Em cada lista, menu ou grupo de cards, conte os itens e as linhas separadoras (bordas, filetes). Separador em todos os itens (separadores >= itens - 1) onde só o espaçamento já agruparia é achado; informe as duas contagens."
+    },
+    "fix": {
+      "en": "Group with whitespace and keep separators for the boundaries between sections, or use indented, lighter separators.",
+      "pt-BR": "Agrupar com espaço em branco e reservar separadores para a fronteira entre seções, ou usar separadores recuados e mais leves."
+    },
+    "evidence": {
+      "en": "Number of items and number of separators in the block.",
+      "pt-BR": "Número de itens e de separadores no bloco."
+    },
+    "sources": [
+      "uidesign-tips#visually-seperate-elements-1",
+      "jm-lists#color-and-dividers"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-FORM-9",
+    "lens": "L2",
+    "severity": "P2",
+    "title": {
+      "en": "Consent or preference box arrives already checked",
+      "pt-BR": "Caixa de consentimento ou preferência já vem marcada"
+    },
+    "check": {
+      "en": "Load the form fresh and list every checkbox or switch that is on before any input. Any that grants consent, shares data or turns on an optional behaviour without the person's action is a finding.",
+      "pt-BR": "Abra o formulário do zero e liste toda caixa ou chave que já está ligada antes de qualquer ação. Toda que concede consentimento, compartilha dado ou liga um comportamento opcional sem ação da pessoa é achado."
+    },
+    "fix": {
+      "en": "Start consent and optional choices unchecked, and make the default for a business rule an explicit, labelled choice.",
+      "pt-BR": "Iniciar consentimentos e opções facultativas desmarcados e tornar o padrão de regra de negócio uma escolha explícita e rotulada."
+    },
+    "evidence": {
+      "en": "The control label and its initial state.",
+      "pt-BR": "O rótulo do controle e seu estado inicial."
+    },
+    "sources": [
+      "jm-form-design#input-controls"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-FORM-10",
+    "lens": "L2",
+    "severity": "P2",
+    "title": {
+      "en": "The control type does not match when its effect happens (a switch that needs Save, or a checkbox that acts at once)",
+      "pt-BR": "O tipo do controle não combina com o momento do efeito (chave que exige Salvar, ou caixa que age na hora)"
+    },
+    "check": {
+      "en": "Operate each switch, checkbox and radio and watch the network and the screen. A switch is expected to apply on its own; a checkbox or radio inside a form is expected to wait for the form's submit button. Report a switch that does nothing until a separate Save, and a checkbox or radio that writes immediately without saying so.",
+      "pt-BR": "Opere cada chave, caixa e opção e observe a rede e a tela. Espera-se que a chave aplique sozinha; caixa ou opção dentro de formulário espera o botão de envio. Informe a chave que não faz nada até um Salvar separado e a caixa ou opção que grava na hora sem avisar."
+    },
+    "fix": {
+      "en": "Use a switch only for immediate effect; for choices confirmed by a button use checkbox or radio, or say that the change applies at once.",
+      "pt-BR": "Usar chave só para efeito imediato; para escolhas confirmadas por botão usar caixa ou opção, ou avisar que a mudança vale na hora."
+    },
+    "evidence": {
+      "en": "The control, what happened on operating it (request or no request) and where the Save button is.",
+      "pt-BR": "O controle, o que aconteceu ao operá-lo (requisição ou nenhuma) e onde está o botão Salvar."
+    },
+    "sources": [
+      "jm-toggle-patterns#immediate-effect"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-FORM-11",
+    "lens": "L2",
+    "severity": "P2",
+    "title": {
+      "en": "A field with a known format is only validated on submit",
+      "pt-BR": "Campo de formato conhecido só é validado no envio"
+    },
+    "check": {
+      "en": "For each field with a deterministic format (e-mail, tax id, date, number range), type a wrong value and leave the field. If the error appears only after the submit button, it is a finding. Do not flag a message that fires before the person has finished typing. (UX-FORM-4 owns the wording and position of the message.)",
+      "pt-BR": "Para cada campo com formato determinístico (e-mail, documento fiscal, data, faixa numérica), digite um valor errado e saia do campo. Se o erro só aparece depois do botão de envio, é achado. Não marque mensagem que dispara antes de a pessoa terminar de digitar. (UX-FORM-4 cuida do texto e da posição da mensagem.)"
+    },
+    "fix": {
+      "en": "Validate when the person leaves the field, with a message next to it, and keep the submit-time summary as a second net.",
+      "pt-BR": "Validar quando a pessoa sai do campo, com mensagem ao lado, e manter o resumo no envio como segunda rede."
+    },
+    "evidence": {
+      "en": "The field, the wrong value typed and the moment the message appeared.",
+      "pt-BR": "O campo, o valor errado digitado e o momento em que a mensagem apareceu."
+    },
+    "sources": [
+      "jm-form-design#validation-and-errors",
+      "jm-ui-principles#feedback-and-error-handling",
+      "jm-ui-patterns#search-and-input-tolerance"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-JORN-5",
+    "lens": "L4",
+    "severity": "P2",
+    "title": {
+      "en": "A multi-step flow does not show the position (step n of N) or which steps are done",
+      "pt-BR": "Fluxo em várias etapas não mostra a posição (etapa n de N) nem quais etapas já foram concluídas"
+    },
+    "check": {
+      "en": "Count the screens or sections of the flow. With 3 or more, is there an indicator that names the current step, the total and the finished steps? Is the label of each step readable without colour?",
+      "pt-BR": "Conte as telas ou seções do fluxo. Com 3 ou mais, existe indicador que nomeie a etapa atual, o total e as etapas concluídas? O rótulo de cada etapa é legível sem cor?"
+    },
+    "fix": {
+      "en": "Add a step indicator ('Step 2 of 5' plus names) and mark finished steps with an icon and text, not colour alone.",
+      "pt-BR": "Incluir indicador de etapas ('Etapa 2 de 5' com nomes) e marcar as concluídas com ícone e texto, não só cor."
+    },
+    "evidence": {
+      "en": "Number of steps and a screenshot or markup of the place where the indicator should be.",
+      "pt-BR": "Número de etapas e captura ou marcação do lugar onde o indicador deveria estar."
+    },
+    "sources": [
+      "jm-progress-bars#4-5",
+      "jm-form-design#layout-and-structure",
+      "jm-breadcrumbs#additional-guidance"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-LEI-9",
+    "lens": "L3",
+    "severity": "P2",
+    "title": {
+      "en": "The first view of a dashboard holds more than about six cards",
+      "pt-BR": "A primeira visão de um painel tem mais de uns seis cards"
+    },
+    "check": {
+      "en": "Count the cards, widgets or panels visible without scrolling on the landing view of a dashboard. More than 6, with no ranking among them, is a finding; report the count. (UX-DADOS-3 owns the missing verdict.)",
+      "pt-BR": "Conte os cards, widgets ou painéis visíveis sem rolar na visão inicial de um painel. Mais de 6, sem ordem de importância entre eles, é achado; informe a contagem. (UX-DADOS-3 cuida da falta de veredito.)"
+    },
+    "fix": {
+      "en": "Keep about 5 or 6 on the first view, lead with the most critical figure, and move the rest to drill-downs or tabs.",
+      "pt-BR": "Manter uns 5 ou 6 na primeira visão, abrir com o número mais crítico e levar o resto para detalhamentos ou abas."
+    },
+    "evidence": {
+      "en": "Number of cards in the first viewport and the viewport size.",
+      "pt-BR": "Número de cards na primeira dobra e o tamanho da janela."
+    },
+    "sources": [
+      "jm-dashboard-design#layout-and-hierarchy",
+      "jm-dashboard-design#density-and-scope"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-LEI-10",
+    "lens": "L3",
+    "severity": "P3",
+    "title": {
+      "en": "Reading text runs in lines that are too long",
+      "pt-BR": "Texto de leitura em linhas longas demais"
+    },
+    "check": {
+      "en": "For blocks of running text (help, descriptions, long messages), measure the width of the text column in px and the characters per line of a full line. A text column wider than about 700 px (the source suggests 500 to 700 px) is a finding; report the width and the characters per line.",
+      "pt-BR": "Para blocos de texto corrido (ajuda, descrições, mensagens longas), meça a largura da coluna de texto em px e os caracteres de uma linha cheia. Coluna de texto acima de uns 700 px (a fonte sugere 500 a 700 px) é achado; informe a largura e os caracteres por linha."
+    },
+    "fix": {
+      "en": "Cap the measure of running text (for example with a max-width in ch units) instead of letting it fill the container.",
+      "pt-BR": "Limitar a medida do texto corrido (por exemplo com max-width em unidades ch) em vez de deixá-lo preencher o contêiner."
+    },
+    "evidence": {
+      "en": "Width in px and characters per line.",
+      "pt-BR": "Largura em px e caracteres por linha."
+    },
+    "sources": [
+      "uidesign-tips#line-width"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-DADOS-8",
+    "lens": "L8",
+    "severity": "P2",
+    "title": {
+      "en": "A long list or table cannot be sorted, searched or filtered, or its paging has no way to the ends",
+      "pt-BR": "Lista ou tabela longa sem ordenar, buscar ou filtrar, ou paginação sem acesso às pontas"
+    },
+    "check": {
+      "en": "Count the rows loaded or the page count. If the person has to find one item and the rows exceed one screen, is there a sort on the columns they would look by, a search or a filter? In paged lists, can they reach the first and last page and see the total? Report the row count and the missing controls.",
+      "pt-BR": "Conte as linhas carregadas ou o número de páginas. Se a pessoa precisa achar um item e as linhas passam de uma tela, existe ordenação nas colunas pelas quais ela procuraria, busca ou filtro? Em listas paginadas, ela chega à primeira e à última página e vê o total? Informe o número de linhas e os controles ausentes."
+    },
+    "fix": {
+      "en": "Add sort on the lookup columns, a search or filters (kept in the URL, see UX-IA-4), and first/last/previous/next in the paging.",
+      "pt-BR": "Incluir ordenação nas colunas de busca, busca ou filtros (mantidos na URL, ver UX-IA-4) e primeira/última/anterior/próxima na paginação."
+    },
+    "evidence": {
+      "en": "Row count, the columns and controls present, and the lookup task assumed.",
+      "pt-BR": "Número de linhas, as colunas e controles presentes e a tarefa de busca assumida."
+    },
+    "sources": [
+      "jm-lists#interaction",
+      "jm-ui-patterns#pagination",
+      "jm-dashboard-design#charts-and-tables"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-EST-11",
+    "lens": "L5",
+    "severity": "P2",
+    "title": {
+      "en": "The selected or current item looks the same as the others",
+      "pt-BR": "O item selecionado ou atual tem a mesma aparência dos demais"
+    },
+    "check": {
+      "en": "Select a row, card, option or menu entry and compare it with its neighbours before and after. Is there a change that is visible at a glance (fill, check mark, marker) and not only a subtle colour shift? A selection that needs a second look to find is a finding.",
+      "pt-BR": "Selecione uma linha, card, opção ou item de menu e compare com os vizinhos antes e depois. Há mudança visível de relance (preenchimento, marca de seleção, marcador) e não só um leve tom de cor? Seleção que exige segundo olhar para achar é achado."
+    },
+    "fix": {
+      "en": "Mark the selection with a fill and a check or marker, with a contrast against the neighbours that does not rely on colour alone.",
+      "pt-BR": "Marcar a seleção com preenchimento e marca ou marcador, com contraste em relação aos vizinhos que não dependa só da cor."
+    },
+    "evidence": {
+      "en": "The computed style of a selected and an unselected item side by side.",
+      "pt-BR": "O estilo calculado de um item selecionado e de um não selecionado lado a lado."
+    },
+    "sources": [
+      "uidesign-tips#distinguish-selected-items",
+      "jm-dropdown-design#other-concrete-rules"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-EST-12",
+    "lens": "L5",
+    "severity": "P2",
+    "title": {
+      "en": "A notification cannot be dismissed, or hides the controls the person needs next",
+      "pt-BR": "Notificação que não pode ser dispensada, ou que esconde os controles de que a pessoa precisa em seguida"
+    },
+    "check": {
+      "en": "Trigger each toast, banner or alert. Can it be closed with a visible control and by keyboard? Does it cover a control or field needed to carry on? Is it short enough to read in a glance? A notification that blocks or cannot be closed is a finding.",
+      "pt-BR": "Dispare cada toast, faixa ou alerta. Dá para fechar com controle visível e pelo teclado? Ele cobre algum controle ou campo necessário para seguir? É curto o bastante para ler de relance? Notificação que bloqueia ou não fecha é achado."
+    },
+    "fix": {
+      "en": "Add a close control, keep the message short and place it where it does not cover the next action.",
+      "pt-BR": "Incluir controle de fechar, manter a mensagem curta e posicioná-la onde não cubra a próxima ação."
+    },
+    "evidence": {
+      "en": "The notification text, its position over the screen and whether a close control exists.",
+      "pt-BR": "O texto da notificação, sua posição sobre a tela e a existência de controle de fechar."
+    },
+    "sources": [
+      "jm-ui-design#feedback"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-NORM-12",
+    "lens": "L2",
+    "severity": "P2",
+    "title": {
+      "en": "Interactive controls have no distinct hover, pressed or disabled look",
+      "pt-BR": "Controles interativos sem aparência distinta para passar o mouse, pressionado ou desabilitado"
+    },
+    "check": {
+      "en": "For each distinct button style, read the computed style in the default, hover, pressed and disabled states (focus is owned by UX-A11Y-4). A state with no visible difference from the default, or a disabled button that looks enabled, is a finding; list the missing states.",
+      "pt-BR": "Para cada estilo de botão distinto, leia o estilo calculado nos estados padrão, passar o mouse, pressionado e desabilitado (o foco é de UX-A11Y-4). Estado sem diferença visível do padrão, ou botão desabilitado com cara de habilitado, é achado; liste os estados faltantes."
+    },
+    "fix": {
+      "en": "Define the four states in the component and make disabled look faded and inert, with the reason shown (UX-FLUXO-8).",
+      "pt-BR": "Definir os quatro estados no componente e fazer o desabilitado parecer esmaecido e inerte, com o motivo à mostra (UX-FLUXO-8)."
+    },
+    "evidence": {
+      "en": "Button style and the states without a visible difference.",
+      "pt-BR": "Estilo do botão e os estados sem diferença visível."
+    },
+    "sources": [
+      "jm-button-design#states",
+      "jm-ui-principles#feedback-and-error-handling"
+    ],
+    "since": "0.2.0"
+  },
+  {
+    "id": "UX-NH-11",
+    "lens": "L1",
+    "severity": "P2",
+    "title": {
+      "en": "A keyboard shortcut exists but nothing on the screen tells the person",
+      "pt-BR": "Existe atalho de teclado mas nada na tela avisa a pessoa"
+    },
+    "check": {
+      "en": "List the shortcuts bound in the code (key handlers) and, for each, look for a visible hint next to its action (label, tooltip, menu entry). A shortcut with no hint anywhere is a finding. (UX-NH-7 owns the missing accelerator; UX-NORM-4 owns the disabled state.)",
+      "pt-BR": "Liste os atalhos ligados no código (tratadores de tecla) e, para cada um, procure uma dica visível junto da ação (rótulo, dica, item de menu). Atalho sem dica em lugar nenhum é achado. (UX-NH-7 cuida do acelerador ausente; UX-NORM-4 cuida do estado desabilitado.)"
+    },
+    "fix": {
+      "en": "Show the key beside the action it triggers, so the person does not need to memorise it.",
+      "pt-BR": "Mostrar a tecla ao lado da ação que ela dispara, para a pessoa não precisar decorar."
+    },
+    "evidence": {
+      "en": "The key handler and the action without a hint.",
+      "pt-BR": "O tratador de tecla e a ação sem dica."
+    },
+    "sources": [
+      "uidesign-tips#users-hate-surprises-1",
+      "jm-ui-principles#user-control-and-efficiency"
+    ],
+    "since": "0.2.0"
   }
 ]
